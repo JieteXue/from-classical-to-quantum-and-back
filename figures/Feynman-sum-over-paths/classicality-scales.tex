@@ -1,0 +1,31 @@
+\begin{tikzpicture}[>=Stealth, line cap=round, line join=round]
+  \draw[->, lnmuted, line width=0.9pt] (0.55,1.15) -- (12.05,1.15);
+  \draw[lnmuted, line width=0.6pt] (1.04,1.15) -- (1.04,1.02);
+  \node[font=\scriptsize, color=lnmuted, anchor=north] at (1.04,1.02) {$10^{-1}$};
+  \draw[lnmuted, line width=0.6pt] (2.58,1.15) -- (2.58,1.02);
+  \node[font=\scriptsize, color=lnmuted, anchor=north] at (2.58,1.02) {$10^{10}$};
+  \draw[lnmuted, line width=0.6pt] (3.99,1.15) -- (3.99,1.02);
+  \node[font=\scriptsize, color=lnmuted, anchor=north] at (3.99,1.02) {$10^{20}$};
+  \draw[lnmuted, line width=0.6pt] (5.39,1.15) -- (5.39,1.02);
+  \node[font=\scriptsize, color=lnmuted, anchor=north] at (5.39,1.02) {$10^{30}$};
+  \draw[lnmuted, line width=0.6pt] (6.79,1.15) -- (6.79,1.02);
+  \node[font=\scriptsize, color=lnmuted, anchor=north] at (6.79,1.02) {$10^{40}$};
+  \draw[lnmuted, line width=0.6pt] (8.19,1.15) -- (8.19,1.02);
+  \node[font=\scriptsize, color=lnmuted, anchor=north] at (8.19,1.02) {$10^{50}$};
+  \draw[lnmuted, line width=0.6pt] (9.60,1.15) -- (9.60,1.02);
+  \node[font=\scriptsize, color=lnmuted, anchor=north] at (9.60,1.02) {$10^{60}$};
+  \draw[lnmuted, line width=0.6pt] (11.00,1.15) -- (11.00,1.02);
+  \node[font=\scriptsize, color=lnmuted, anchor=north] at (11.00,1.02) {$10^{70}$};
+  \node[font=\footnotesize, color=lnmuted] at (6.15,0.46) {$mvs/h$ (logarithmic scale)};
+  \draw[lnmuted!70, dashed, line width=0.6pt] (1.18,1.15) -- (1.18,1.88);
+  \node[font=\scriptsize, color=lnmuted, anchor=west] at (1.28,1.80) {crossover};
+  \draw[lnteal!65, dotted, line width=0.7pt] (1.06,1.15) -- (1.06,1.96);
+  \fill[lnteal] (1.06,1.15) circle (2.6pt);
+  \node[font=\footnotesize, color=lnteal, anchor=south west, align=left] at (1.11,1.98) {H-atom electron\\ $mvs/h\simeq0.14$};
+  \draw[lnblue!65, dotted, line width=0.7pt] (2.70,1.15) -- (2.70,2.82);
+  \fill[lnblue] (2.70,1.15) circle (2.6pt);
+  \node[font=\footnotesize, color=lnblue, anchor=south west, align=left] at (2.86,2.84) {CRT electron\\ $mvs/h\simeq6.9\times10^{10}$};
+  \draw[lncopper!70, dotted, line width=0.7pt] (11.51,1.15) -- (11.51,1.98);
+  \fill[lncopper] (11.51,1.15) circle (2.8pt);
+  \node[font=\footnotesize, color=lncopper, anchor=south east, align=right] at (11.46,1.99) {Earth around the Sun\\ $mvs/h\simeq4.1\times10^{73}$};
+\end{tikzpicture}

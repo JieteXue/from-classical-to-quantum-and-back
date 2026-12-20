@@ -1,0 +1,85 @@
+\needspace{7\baselineskip}
+\section{The Jacobi Action}
+\label{sec:jacobi-action}
+
+For conserved energy $E$ in a potential $U(\bm r)$, the momentum changes along
+the path. The phase rule is still
+\begin{equation}
+  A=A_0\exp\!\left[\frac{\ii}{\hbar}
+    \left(\int_a^b\bm p\cdot\dd\bm s-Et\right)\right],
+  \qquad
+  p=\sqrt{2m\bigl(E-U(\bm r)\bigr)} ,
+  \label{eq:jacobi-phase}
+\end{equation}
+so
+\begin{equation}
+  \int_a^b p\,\dd s
+   =\sqrt{2m}\int_a^b\sqrt{E-U(\bm r)}\,\dd s .
+  \label{eq:jacobi-integral}
+\end{equation}
+The \emph{Jacobi action} is
+\begin{equation}
+  J=\int_a^b\sqrt{E-U(\bm r)}\,\dd s .
+  \label{eq:jacobi-action}
+\end{equation}
+It contains no time: making $J$ stationary fixes the path shape, not its time
+parametrisation. The constant factor $\sqrt{2m}/\hbar$ in $\int p\,\dd s/\hbar$
+does not affect stationarity, so Jacobi's principle is just stationary
+$\int p\,\dd s$ in disguise.
+
+\needspace{12\baselineskip}
+\begin{example}[Path in uniform gravity]
+  \label{ex:gravity-parabola}
+  For $U=mgy$, with $x'=\dd x/\dd y$,
+  \begin{equation}
+    J=\int_a^b\sqrt{E-mgy}\,\sqrt{1+x'^2}\,\dd y
+     \equiv\int_a^b f(x',y)\,\dd y .
+    \label{eq:gravity-jacobi}
+  \end{equation}
+  $x$ is cyclic, so $\partial f/\partial x'$ is constant:
+  \begin{equation}
+    \sqrt{E-mgy}\,\frac{x'}{\sqrt{1+x'^2}}=\alpha
+    \quad\Longrightarrow\quad
+    x'=\pm\frac{\alpha}{\sqrt{E-mgy-\alpha^2}} .
+    \label{eq:gravity-first-integral}
+  \end{equation}
+  Put $x=0$ at the apex $y=y_0$, where $x'=\infty$ and
+  $\alpha^2=E-mgy_0$. Integrating gives
+  \begin{equation}
+    y(x)=y_0-\frac{mg\,x^2}{4(E-mgy_0)},
+    \label{eq:gravity-parabola}
+  \end{equation}
+  a parabola (\cref{fig:jacobi-parabola}).
+\end{example}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/jacobi-parabola}
+  \caption{Paths in uniform gravity with the same endpoints $a,b$. Solid:
+  stationary Jacobi path of Example~\ref{ex:gravity-parabola}; dashed: trial
+  paths; copper dot and tangent: the horizontal apex $(0,y_0)$.}
+  \label{fig:jacobi-parabola}
+\end{figure}
+
+The same logic gives Fermat's principle. In a medium of index $n(\bm r)$,
+\begin{equation}
+  \phi=\frac{\omega}{c}\int_a^b n\,\dd s-\omega(t-t_0).
+  \label{eq:fermat-phase}
+\end{equation}
+Stationary phase makes the optical path $\int n\,\dd s$ stationary.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/fermat-refraction}
+  \caption{Fermat's principle. Left: solid blue stationary optical path
+  through the interface (with wavefront ticks); dashed copper: a competing
+  path. Right: optical path $n_1\ell_1+n_2\ell_2$ as a function of the
+  interface crossing point $x$; it is stationary at $x_C$.}
+  \label{fig:fermat-refraction}
+\end{figure}
+
+\begin{keyidea}[One principle, many names]
+  \label{key:fermat-jacobi}
+  Fermat, Jacobi and Hamilton are the same stationary-phase statement, with
+  different integrals in the phase.
+\end{keyidea}

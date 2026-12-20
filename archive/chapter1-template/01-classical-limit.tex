@@ -1,0 +1,90 @@
+\section{The Classical Limit}
+\label{sec:classical-limit}
+
+Consider a system with canonical coordinates $(q^i,p_i)$ and a Hamiltonian
+$H(q,p)$. The time evolution of any observable $f(q,p)$ is
+\begin{equation}
+  \dv{f}{t} = \poisson{f}{H} + \pdv{f}{t},
+  \label{eq:classical-evolution}
+\end{equation}
+where the Poisson bracket is
+\begin{equation}
+  \poisson{f}{g} = \sum_i \left(\pdv{f}{q^i}\pdv{g}{p_i}
+    - \pdv{f}{p_i}\pdv{g}{q^i}\right).
+  \label{eq:poisson-bracket}
+\end{equation}
+Equation~\eqref{eq:classical-evolution} already has the shape of the
+Heisenberg equation. What changes under quantisation is the object that plays
+the role of the bracket.
+
+\begin{definition}[Canonical observables]
+  \label[definition]{def:canonical-observables}
+  A pair $(q^i,p_j)$ is called \emph{canonical} when
+  \begin{equation}
+    \poisson{q^i}{q^j} = 0, \qquad
+    \poisson{p_i}{p_j} = 0, \qquad
+    \poisson{q^i}{p_j} = \delta^i{}_j .
+  \end{equation}
+\end{definition}
+
+The bracket is antisymmetric and satisfies the Jacobi identity, so the space
+of observables is a Lie algebra under $\poisson{\cdot}{\cdot}$. This algebraic
+fact is the part of the classical theory that survives most directly.
+
+\begin{keyidea}[Brackets, not trajectories]
+  Quantum mechanics does not quantise a particular trajectory. It quantises
+  the algebraic structure of the observables, and the bracket is the part of
+  that structure which controls dynamics.
+\end{keyidea}
+
+A simple example makes the connection visible. For a one-dimensional harmonic
+oscillator, $H = p^2/2m + \tfrac12 m\omega^2 q^2$, one finds
+\begin{equation}
+  \poisson{q}{H} = \frac{p}{m}, \qquad
+  \poisson{p}{H} = -m\omega^2 q .
+  \label{eq:ho-brackets}
+\end{equation}
+These are the Hamiltonian equations of motion. In the quantum theory the same
+two relations reappear as commutators.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/01-from-poisson-to-commutator/phase-space-orbit}
+  \caption{A classical orbit in phase space. The shaded ellipse is the region
+  of energy $E$; the dashed circle suggests the quantum scale set by
+  $\hbar$. The correspondence is between the orbit and the algebra of
+  observables, not between the orbit and a single wavefunction.}
+  \label{fig:phase-space-orbit}
+\end{figure}
+
+\subsection{Action, Phase, and the Size of \texorpdfstring{$\hbar$}{hbar}}
+\label{sec:action-phase}
+
+The classical limit is not simply $\hbar \to 0$. Dimensionless ratios such as
+$S/\hbar$ decide whether interference is visible; here $S$ is the classical
+action of the process.\sidenote{A useful rule of thumb: if the relevant action
+is many times $\hbar$, stationary-phase approximations are accurate.} Figure
+\ref{fig:phase-space-orbit} shows the phase-space picture behind this
+statement.
+
+\begin{example}[A coherent state]
+  \label{ex:coherent-state}
+  A harmonic oscillator prepared in a coherent state $\ket{\alpha}$ follows a
+  classical orbit in the sense of expectation values:
+  \begin{equation}
+    \expect{q}{\alpha} = \sqrt{\frac{2\hbar}{m\omega}}\,
+      \RePart\!\left(\alpha \ee^{-\ii\omega t}\right).
+  \end{equation}
+  The spread around the orbit stays at the minimum allowed by the uncertainty
+  relation.
+\end{example}
+
+The uncertainty relations themselves can be read as the quantum remnant of
+the canonical bracket:
+\begin{equation}
+  \comm{q^i}{p_j} = \ii\hbar\,\delta^i{}_j .
+  \label{eq:canonical-commutator}
+\end{equation}
+Comparing with \cref{def:canonical-observables}, the correspondence is
+suggestive but not literal: the right-hand side is a number, not an operator,
+so the bracket has been deformed.

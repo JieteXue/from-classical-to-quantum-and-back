@@ -1,0 +1,75 @@
+\section{Imaginary Time and the Partition Function}
+\label{sec:imaginary-time}
+
+The path integral becomes a sum of positive weights after a rotation to
+imaginary time. This is the bridge between quantum mechanics and statistical
+mechanics, and it is the form in which the path integral is used in
+finite-temperature field theory and on the lattice.
+
+Define the Euclidean propagator
+\begin{equation}
+  g(x_b,x_a;\tau)
+   =\matrixel{x_b}{\ee^{-\tau H/\hbar}}{x_a},
+  \qquad \tau\ge0 .
+  \label{eq:euclidean-propagator}
+\end{equation}
+The same time slicing that led to \eqref{eq:path-integral} gives
+\begin{equation}
+  g(x_b,x_a;\tau)
+   =\int_{x(0)=x_a}^{x(\tau)=x_b}\mathcal{D}x\;
+     \ee^{-S_E[x]/\hbar},
+  \label{eq:euclidean-path-integral}
+\end{equation}
+where the Euclidean action is
+\begin{equation}
+  S_E[x]=\int_0^\tau \dd\tau'\,
+    \left[\frac{m}{2}\left(\frac{\dd x}{\dd\tau'}\right)^2+V(x)\right].
+  \label{eq:euclidean-action}
+\end{equation}
+The lattice normalisation is the analytic continuation of the real-time one:
+each short step contributes $(m/2\pi\hbar\Delta\tau)^{1/2}$ and a real
+Gaussian weight.
+
+The partition function is the trace of $\ee^{-\beta H}$. Setting
+$\tau=\hbar\beta$ and identifying the endpoints,
+\begin{equation}
+  Z(\beta)=\Tr\ee^{-\beta H}
+   =\int\dd x\;g(x,x;\hbar\beta)
+   =\int_{x(0)=x(\hbar\beta)}\mathcal{D}x\;
+     \ee^{-S_E[x]/\hbar}.
+  \label{eq:partition-function}
+\end{equation}
+The sum is now over closed paths in Euclidean time. The oscillatory phase
+$\ee^{\ii S/\hbar}$ has become the Boltzmann weight
+$\ee^{-S_E/\hbar}$.
+
+\begin{keyidea}[Quantum mechanics as a statistical sum]
+  \label{key:imaginary-time}
+  In imaginary time the path integral is a classical statistical sum over
+  closed paths, with $\hbar$ controlling the size of quantum fluctuations.
+  The classical limit $\hbar\to0$ is the low-temperature limit of the
+  statistical system; the classical path is the saddle point of the Euclidean
+  action.
+\end{keyidea}
+
+The analytic continuation back to real time is
+\begin{equation}
+  t=-\ii\tau,
+  \qquad
+  K(x_b,t_b;x_a,t_a)=g(x_b,x_a;\tau)
+  \quad\text{at } t_b-t_a=-\ii\tau .
+  \label{eq:analytic-continuation}
+\end{equation}
+The real-time propagator is therefore the analytic continuation of a
+positive-weight Euclidean path integral. This is why the same functional
+integral can be used for scattering amplitudes, for thermal partition
+functions, and for numerical simulations after continuation to Euclidean
+signature.
+
+\begin{history}
+  Dirac wrote down the Lagrangian formulation of quantum mechanics in 1933,
+  observing that the propagator is a sum of $\ee^{\ii S/\hbar}$ over paths
+  \cite{dirac1933}. Feynman developed the idea into a complete calculational
+  scheme in 1948 \cite{feynman1948}, and the imaginary-time version became
+  the standard language for finite-temperature quantum theory.
+\end{history}

@@ -1,0 +1,26 @@
+% ---------------------------------------------------------------------------
+% Shared notation. Change freely, but keep it project-wide for consistency.
+% ---------------------------------------------------------------------------
+% Differential and constants
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dv}[2]{\frac{\mathrm{d} #1}{\mathrm{d} #2}}
+\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dvt}[1]{\frac{\mathrm{d} #1}{\mathrm{d}t}}
+
+% Quantum states and operators
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1\vert #2\rangle}
+\newcommand{\matrixel}[3]{\langle #1\vert #2\vert #3\rangle}
+\newcommand{\expect}[2]{\langle #1\rangle_{#2}}
+\newcommand{\comm}[2]{\left[#1,#2\right]}
+\newcommand{\anticomm}[2]{\left\{#1,#2\right\}}
+\newcommand{\poisson}[2]{\left\{#1,#2\right\}_{\mathrm{PB}}}
+
+% Operators
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+\DeclareMathOperator{\sgn}{sgn}

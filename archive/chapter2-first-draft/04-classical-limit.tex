@@ -1,0 +1,120 @@
+\section{The Classical Limit}
+\label{sec:classical-limit-of-paths}
+
+The path integral explains why classical mechanics works, and it does so
+without setting $\hbar$ to zero in the algebra. Write a general path as the
+classical path plus a deviation,
+\begin{equation}
+  q(t) = q_{\mathrm{cl}}(t) + \delta q(t),
+  \qquad \delta q(t_a)=\delta q(t_b)=0 .
+  \label{eq:path-fluctuation}
+\end{equation}
+Hamilton's principle says that the first variation of the action vanishes on
+$q_{\mathrm{cl}}$, so the expansion begins at second order:
+\begin{equation}
+  S[q] = S_{\mathrm{cl}}
+       + \frac{1}{2}\int\!\dd t\int\!\dd t'\,
+         \delta q(t)\,
+         \frac{\delta^2 S}{\delta q(t)\,\delta q(t')}\,
+         \delta q(t')
+       + O(\delta q^3),
+  \label{eq:action-expansion}
+\end{equation}
+with $S_{\mathrm{cl}} = S[q_{\mathrm{cl}}]$. Each path contributes
+$\ee^{\ii S_{\mathrm{cl}}/\hbar}$ times a phase that varies quadratically
+around the classical path.
+
+For small $\hbar$ the second term oscillates rapidly as $\delta q$ changes, and
+contributions from different deviations cancel in pairs. Only a tube of paths
+around $q_{\mathrm{cl}}$, of width of order $\sqrt{\hbar}$, adds coherently.
+Evaluating the Gaussian integral over $\delta q$ gives the van Vleck
+propagator
+\begin{equation}
+  K(q_b,t_b;q_a,t_a)
+   \simeq
+   \frac{1}{\sqrt{2\pi \ii\hbar}}\,
+   \left(-\frac{\partial^2 S_{\mathrm{cl}}}{\partial q_a\,\partial q_b}
+   \right)^{1/2}
+   \exp\!\left(\frac{\ii}{\hbar}S_{\mathrm{cl}}\right).
+  \label{eq:van-vleck}
+\end{equation}
+In $d$ dimensions the prefactor becomes
+$(2\pi\ii\hbar)^{-d/2}\bigl[\det(-\partial^2 S_{\mathrm{cl}}/
+\partial q_a\,\partial q_b)\bigr]^{1/2}$, and the determinant is the
+fluctuation determinant of the quadratic action.
+
+\begin{keyidea}[The classical path as a saddle]
+  \label{key:classical-saddle}
+  The classical path is not selected because it is the only path. It is
+  selected because it is where the phases stop cancelling. The limit
+  $\hbar\to0$ does not remove the other paths; it narrows the coherent bundle
+  around $q_{\mathrm{cl}}$ until, at classical scales, only that bundle
+  matters.
+\end{keyidea}
+
+For the free particle the action is quadratic, so
+\eqref{eq:van-vleck} is not an approximation but an identity: inserting
+$S_{\mathrm{cl}} = m(q_b-q_a)^2/2T$ reproduces
+\cref{eq:free-propagator} exactly. The same is true for any quadratic action.
+
+\begin{example}[Two slits]
+  \label{ex:two-slits}
+  Consider a source $S$, a barrier with two slits, and a screen
+  (\cref{fig:two-slits}). The amplitude at a point $P$ on the screen is the
+  sum of the amplitudes for the two routes,
+  \begin{equation}
+    A(P) = A_1 + A_2,
+    \qquad A_i \propto \ee^{\ii S_i/\hbar},
+  \end{equation}
+  so the probability is
+  \begin{equation}
+    \begin{aligned}
+      |A(P)|^2 &= |A_1|^2 + |A_2|^2
+               + 2|A_1||A_2|
+                 \cos\!\left(\frac{\Delta S}{\hbar}\right),\\
+      \Delta S &= S_2 - S_1 .
+    \end{aligned}
+    \label{eq:two-slit}
+  \end{equation}
+  The interference term oscillates with the action difference. Bright fringes
+  occur where $\Delta S = 2\pi n\hbar$; for a non-relativistic particle
+  $\Delta S \simeq p\,\Delta x$, so the condition is
+  $\Delta x = n\lambda_{\mathrm{dB}}$, the familiar statement in terms of the
+  de Broglie wavelength. Nothing in this argument refers to a wave equation:
+  the fringes come from adding phases of paths.
+\end{example}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/two-slits}
+  \caption{Two routes from the source $S$ to a point $P$ on the screen. The
+  amplitudes add with phases $S_1/\hbar$ and $S_2/\hbar$, and the probability
+  oscillates with $\Delta S/\hbar$. The pattern on the screen is the
+  interference of two path amplitudes.}
+  \label{fig:two-slits}
+\end{figure}
+
+\begin{example}[The harmonic oscillator is exactly semiclassical]
+  \label{ex:ho-exact}
+  For $L = \tfrac12 m\dot q^2 - \tfrac12 m\omega^2 q^2$ the classical action
+  between the endpoints is
+  \begin{equation}
+    S_{\mathrm{cl}} =
+    \frac{m\omega}{2\sin(\omega T)}
+    \Bigl[(q_a^2+q_b^2)\cos(\omega T) - 2q_a q_b\Bigr],
+    \qquad T = t_b-t_a,
+  \end{equation}
+  and the exact propagator is
+  \begin{equation}
+    K(q_b,t_b;q_a,t_a)
+     = \left(\frac{m\omega}{2\pi \ii\hbar\sin(\omega T)}\right)^{1/2}
+       \exp\!\left(\frac{\ii}{\hbar}S_{\mathrm{cl}}\right).
+    \label{eq:ho-propagator}
+  \end{equation}
+\end{example}
+
+\needspace{4\baselineskip}
+Because the action is quadratic, the fluctuation integral is Gaussian and
+\eqref{eq:van-vleck} is exact for every $\hbar$, not merely asymptotically.
+The limits $\omega\to0$ and $T\to0$ recover the free propagator
+\eqref{eq:free-propagator} and the initial delta function.

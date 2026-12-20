@@ -1,0 +1,94 @@
+\section{Two Routes to the Same Theory}
+\label{sec:two-routes}
+
+Chapter~\ref{ch:poisson-to-commutator} and this chapter start from opposite
+ends of the classical theory. One quantises the algebra of observables, the
+other quantises the action. The two constructions must agree, and comparing
+them makes clear what each one makes visible. The comparison is summarised in
+\cref{tab:two-routes}.
+
+\begin{table}[t]
+  \centering
+  \caption{The same quantum theory seen from two starting points.}
+  \label{tab:two-routes}
+  \small\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    & \textbf{Dirac route} & \textbf{Feynman route} \\
+    \midrule
+    Starting point
+      & Poisson algebra of observables
+      & Classical action of each path \\
+    Central object
+      & Operators $\hat f$ and their commutators
+      & Amplitudes $K$ and their phases \\
+    Dynamics
+      & $\dd\hat f/\dd t = \frac{1}{\ii\hbar}\comm{\hat f}{\hat H}$
+      & $K = \int\mathcal{D}q\,\ee^{\ii S/\hbar}$ \\
+    Classical limit
+      & $\comm{\cdot}{\cdot}/\ii\hbar \to \poisson{\cdot}{\cdot}$
+      & Stationary phase: only $q_{\mathrm{cl}}$ survives \\
+    Ambiguity
+      & Choice of operator ordering
+      & Choice of measure (short-distance rule) \\
+    Manifest
+      & Canonical structure and spectra
+      & Lorentz invariance and semiclassical expansion \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The agreement is not accidental. Both routes use the same Lagrangian: the
+commutator route reads it through the Legendre transform as a Hamiltonian and
+a Poisson bracket, while the path route reads it as the weight of a history.
+Where the first route must decide how to order $q$ and $p$, the second must
+decide how to discretise the short-time propagator, and the caution in
+\cref{sec:schrodinger-from-paths} shows that these are the same decision in
+different language.
+
+The path integral also makes the analytic structure of quantum mechanics
+transparent. Continuing time to imaginary values,
+\begin{equation}
+  t = -\ii\tau,
+  \qquad
+  \frac{\ii}{\hbar}S[q] \;\longrightarrow\;
+  -\frac{1}{\hbar}S_E[q],
+  \label{eq:wick-rotation}
+\end{equation}
+turns the oscillatory sum into a sum of positive weights
+$\ee^{-S_E/\hbar}$. The Euclidean propagator is the kernel of the operator
+$\ee^{-\hat H\tau/\hbar}$. Taking the trace identifies the endpoints, so for a
+Euclidean time interval of length $\hbar\beta$ the partition function is
+\begin{equation}
+  Z(\beta) = \Tr \ee^{-\beta \hat H}
+           = \int_{q(0)=q(\hbar\beta)} \mathcal{D}q\;
+             \ee^{-S_E[q]/\hbar}.
+  \label{eq:path-integral-partition}
+\end{equation}
+This is the bridge between quantum mechanics and statistical mechanics: the
+partition function of a quantum system in $d$ dimensions is the partition
+function of a classical system in $d+1$ dimensions, with $\hbar$ controlling
+the size of quantum fluctuations.
+
+\begin{history}
+  Dirac wrote down the Lagrangian formulation of quantum mechanics in 1933,
+  observing that the propagator is a sum of $\ee^{\ii S/\hbar}$ over paths
+  \cite{dirac1933}. Feynman developed the idea into a complete calculational
+  scheme in 1948 \cite{feynman1948}, and Dyson showed that it is equivalent to
+  the operator formulation. The path integral later became the natural
+  language of quantum field theory, where the sum is over field
+  configurations rather than particle trajectories.
+\end{history}
+
+The same rule applies without change to fields: replace the trajectory
+$q(t)$ by a field $\phi(x)$, the action by a functional of the field, and sum
+over all configurations. The measure becomes harder to define, but the logic
+is identical. This is why the path integral, originally a reformulation of
+ordinary quantum mechanics, became the standard tool for gauge theories and
+for non-perturbative calculations on the lattice.
+
+Seen from the outside, the two chapters are a round trip. The classical
+Poisson bracket is deformed into a commutator, and the classical action is
+reassembled into a sum of phases. The deformation parameter is the same
+$\hbar$ in both cases, and the classical world is recovered from either route
+by letting the relevant dimensionless ratio become large: many quanta in one
+case, many units of action in the other.

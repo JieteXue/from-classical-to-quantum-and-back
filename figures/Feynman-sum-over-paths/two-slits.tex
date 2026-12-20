@@ -1,0 +1,58 @@
+\begin{tikzpicture}[>=Stealth, line cap=round, line join=round]
+
+  % barrier with two slits
+  \draw[lnink!85, line width=2.4pt] (3.0,0.42) -- (3.0,1.52);
+  \draw[lnink!85, line width=2.4pt] (3.0,1.82) -- (3.0,2.58);
+  \draw[lnink!85, line width=2.4pt] (3.0,2.88) -- (3.0,4.2);
+  \node[font=\scriptsize, color=lnmuted] at (3.0,0.18) {barrier};
+
+  % screen and intensity profile
+  \draw[lnmuted, line width=1.7pt] (6.2,0.42) -- (6.2,4.2);
+  \node[font=\scriptsize, color=lnmuted] at (6.2,0.18) {screen};
+  \node[font=\scriptsize, color=lnmuted, rotate=90] at (7.17,2.2) {intensity};
+  \fill[lnblue!65, opacity=0.85] (6.28,0.480) rectangle (6.671,0.555);
+  \fill[lnblue!65, opacity=0.85] (6.28,0.600) rectangle (6.323,0.675);
+  \fill[lnblue!65, opacity=0.85] (6.28,0.720) rectangle (6.362,0.795);
+  \fill[lnblue!65, opacity=0.85] (6.28,0.840) rectangle (6.738,0.915);
+  \fill[lnblue!65, opacity=0.85] (6.28,0.960) rectangle (6.960,1.035);
+  \fill[lnblue!65, opacity=0.85] (6.28,1.080) rectangle (6.738,1.155);
+  \fill[lnblue!65, opacity=0.85] (6.28,1.200) rectangle (6.362,1.275);
+  \fill[lnblue!65, opacity=0.85] (6.28,1.320) rectangle (6.323,1.395);
+  \fill[lnblue!65, opacity=0.85] (6.28,1.440) rectangle (6.671,1.515);
+  \fill[lnblue!65, opacity=0.85] (6.28,1.560) rectangle (6.953,1.635);
+  \fill[lnblue!65, opacity=0.85] (6.28,1.680) rectangle (6.800,1.755);
+  \fill[lnblue!65, opacity=0.85] (6.28,1.800) rectangle (6.412,1.875);
+  \fill[lnblue!65, opacity=0.85] (6.28,2.040) rectangle (6.603,2.115);
+  \fill[lnblue!65, opacity=0.85] (6.28,2.160) rectangle (6.932,2.235);
+  \fill[lnblue!65, opacity=0.85] (6.28,2.280) rectangle (6.854,2.355);
+  \fill[lnblue!65, opacity=0.85] (6.28,2.400) rectangle (6.470,2.475);
+  \fill[lnblue!65, opacity=0.85] (6.28,2.640) rectangle (6.535,2.715);
+  \fill[lnblue!65, opacity=0.85] (6.28,2.760) rectangle (6.899,2.835);
+  \fill[lnblue!65, opacity=0.85] (6.28,2.880) rectangle (6.899,2.955);
+  \fill[lnblue!65, opacity=0.85] (6.28,3.000) rectangle (6.535,3.075);
+  \fill[lnblue!65, opacity=0.85] (6.28,3.240) rectangle (6.470,3.315);
+  \fill[lnblue!65, opacity=0.85] (6.28,3.360) rectangle (6.854,3.435);
+  \fill[lnblue!65, opacity=0.85] (6.28,3.480) rectangle (6.932,3.555);
+  \fill[lnblue!65, opacity=0.85] (6.28,3.600) rectangle (6.603,3.675);
+  \fill[lnblue!65, opacity=0.85] (6.28,3.840) rectangle (6.412,3.915);
+  \fill[lnblue!65, opacity=0.85] (6.28,3.960) rectangle (6.800,4.035);
+  \fill[lnblue!65, opacity=0.85] (6.28,4.080) rectangle (6.953,4.155);
+  % source glow
+  \fill[lnink] (0.6,2.2) circle (2.4pt);
+  \node[font=\footnotesize, left] at (0.52,2.2) {$S$};
+
+  % two paths
+  \draw[->, lnblue, line width=1.25pt] (0.6,2.2) -- (3.0,2.73) -- (6.2,2.2);
+  \draw[->, lnteal, line width=1.25pt, dashed] (0.6,2.2) -- (3.0,1.67) -- (6.2,2.2);
+
+  % slit labels and path lengths
+  \node[font=\footnotesize, right, color=lnmuted] at (3.05,2.73) {$1$};
+  \node[font=\footnotesize, right, color=lnmuted] at (3.05,1.67) {$2$};
+  \node[font=\footnotesize, color=lnblue, sloped, above] at (4.55,2.48) {$s_1$};
+  \node[font=\footnotesize, color=lnteal, sloped, below] at (4.55,1.89) {$s_2$};
+
+  % detector point P
+  \fill[white] (6.2,2.2) circle (3.6pt);
+  \fill[lncopper] (6.2,2.2) circle (2.2pt);
+  \node[font=\footnotesize, color=lncopper, above left] at (6.12,2.28) {$P$};
+\end{tikzpicture}

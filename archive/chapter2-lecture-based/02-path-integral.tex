@@ -1,0 +1,115 @@
+\section{Path Integral Representation}
+\label{sec:path-integral}
+
+The propagator is a matrix element of the evolution operator, and the
+evolution operator has a composition property. Dividing the time interval
+into $N$ equal steps and inserting a complete set of positions at each
+intermediate time turns the matrix element into an integral over a
+one-dimensional lattice of positions. The continuum limit of that lattice is
+the path integral.
+
+Let
+\begin{equation}
+  \Delta t=\frac{t_b-t_a}{N},
+  \qquad
+  t_i=t_a+i\Delta t,
+  \qquad
+  x_i=x(t_i),
+  \label{eq:time-slicing}
+\end{equation}
+with $x_0=x_a$ and $x_N=x_b$. The composition property gives
+\begin{equation}
+  K(x_b,t_b;x_a,t_a)
+   =\int \dd x_{N-1}\cdots\dd x_1\,
+     \prod_{i=1}^{N}K(x_i,t_i;x_{i-1},t_{i-1}).
+  \label{eq:propagator-composition}
+\end{equation}
+For a single short step, to first order in $\Delta t$,
+\begin{equation}
+  \begin{aligned}
+    K(x_i,t_i;x_{i-1},t_{i-1})
+     &=\matrixel{x_i}{\ee^{-\ii H\Delta t/\hbar}}{x_{i-1}}\\
+     &=\int\frac{\dd p_i}{2\pi\hbar}\,
+       \braket{x_i}{p_i}
+       \ee^{-\ii p_i^2\Delta t/2m\hbar}
+       \braket{p_i}{x_{i-1}}
+       \ee^{-\ii V(x_i)\Delta t/\hbar}\\
+     &=\int\frac{\dd p_i}{2\pi\hbar}
+       \exp\!\left[\frac{\ii}{\hbar}p_i(x_i-x_{i-1})\right.\\
+     &\qquad\qquad\left.
+       -\frac{\ii}{\hbar}\Delta t
+       \left(\frac{p_i^2}{2m}+V(x_i)\right)\right].
+  \end{aligned}
+  \label{eq:short-time-kernel}
+\end{equation}
+The momentum integral is Gaussian. Using
+\begin{equation}
+  \int_{-\infty}^{\infty}\dd p\,
+  \ee^{-\ii ap^2+\ii bp}
+   =\left(\frac{\pi}{\ii a}\right)^{1/2}
+    \ee^{\ii b^2/4a}
+   =e^{-\ii\pi/4}\left(\frac{\pi}{a}\right)^{1/2}
+    \ee^{\ii b^2/4a},
+  \label{eq:fresnel-integral}
+\end{equation}
+with $a=\Delta t/(2m\hbar)$ and $b=(x_i-x_{i-1})/\hbar$, one finds
+\begin{equation}
+  \begin{aligned}
+    K(x_i,t_i;x_{i-1},t_{i-1})
+     &=\left(\frac{m}{2\pi\ii\hbar\Delta t}\right)^{1/2}\\
+     &\quad\times\exp\!\left[\frac{\ii}{\hbar}\Delta t
+      \left(\frac{m}{2}
+        \left(\frac{x_i-x_{i-1}}{\Delta t}\right)^2
+        -V(x_i)\right)\right].
+  \end{aligned}
+  \label{eq:short-time-kernel-final}
+\end{equation}
+Multiplying the short-time kernels and integrating over the intermediate
+positions gives
+\begin{equation}
+  K(x_b,t_b;x_a,t_a)
+   =\lim_{N\to\infty}
+     \left(\frac{m}{2\pi\ii\hbar\Delta t}\right)^{N/2}
+     \int\prod_{i=1}^{N-1}\dd x_i\,
+     \exp\!\left(\frac{\ii}{\hbar}S_N\right),
+  \label{eq:lattice-propagator}
+\end{equation}
+where
+\begin{equation}
+  S_N=\sum_{i=1}^{N}\Delta t
+      \left[\frac{m}{2}
+        \left(\frac{x_i-x_{i-1}}{\Delta t}\right)^2
+        -V(x_i)\right]
+  \label{eq:lattice-action}
+\end{equation}
+is the lattice approximation to the action. In the continuum limit,
+\begin{equation}
+  \begin{aligned}
+    K(x_b,t_b;x_a,t_a)
+     &=\int_{x(t_a)=x_a}^{x(t_b)=x_b}\mathcal{D}x\;
+       \ee^{\ii S[x]/\hbar},\\
+    \mathcal{D}x
+     &=\lim_{N\to\infty}
+       \left(\frac{m}{2\pi\ii\hbar\Delta t}\right)^{N/2}
+       \prod_{i=1}^{N-1}\dd x_i .
+  \end{aligned}
+  \label{eq:path-integral}
+\end{equation}
+
+\begin{remark}[The measure and the midpoint rule]
+  \label{rem:path-integral-measure}
+  The symbol $\mathcal{D}x$ is not a Lebesgue measure on an
+  infinite-dimensional space of paths. Equation~\eqref{eq:lattice-propagator}
+  is the definition; the continuum notation is a shorthand for its
+  $N\to\infty$ limit. The lattice action above evaluates the potential at the
+  right endpoint of each step. Evaluating it at the midpoint gives the same
+  continuum theory for a Hamiltonian $p^2/2m+V(x)$, but different
+  discretisations can differ by finite terms when $q$ and $p$ appear in
+  products. The choice of measure is the path-integral version of operator
+  ordering.
+\end{remark}
+
+The Fresnel integral \eqref{eq:fresnel-integral} is the analytic continuation
+of the real Gaussian integral. The phase $e^{-\ii\pi/4}$ is fixed by giving
+the quadratic form a small negative imaginary part, which is the standard
+$-\ii0$ prescription for the propagation kernel.

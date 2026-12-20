@@ -1,0 +1,101 @@
+\section{From Optical Phase to the Propagator}
+\label{sec:propagator}
+
+A photon travelling through an optical system does not choose a single route.
+The amplitude to arrive at a point is built from every route the light can
+take, and along a route of optical length $L$ the phase is
+\begin{equation}
+  \phi_{\text{light}} = \frac{2\pi}{\lambda}\,L = kL .
+  \label{eq:optical-phase}
+\end{equation}
+For a light ray the action $\int \bm p\cdot\dd\bm q$ is proportional to the
+optical path, so the same statement can be written as
+\begin{equation}
+  \phi_{\text{light}} = \frac{S}{\hbar},
+  \qquad
+  S=\int \bm p\cdot\dd\bm q .
+  \label{eq:light-action-phase}
+\end{equation}
+
+For a particle the same question has a natural answer. A free particle of
+momentum $p$ and energy $E$ is described by a de Broglie wave
+$\psi\propto\ee^{\ii(pq-Et)/\hbar}$. Along a path $x(t)$ the phase therefore
+accumulates as
+\begin{equation}
+  \phi = \frac{1}{\hbar}\int_{t_a}^{t_b}\bigl(p\,\dot x-E\bigr)\dd t
+      = \frac{S[x]}{\hbar},
+  \label{eq:action-phase}
+\end{equation}
+where
+\begin{equation}
+  S[x] = \int_{t_a}^{t_b}L(x,\dot x,t)\,\dd t
+       = \int_{t_a}^{t_b}\bigl(p\,\dot x-H\bigr)\dd t
+  \label{eq:action}
+\end{equation}
+is the classical action on that path. The phase must be dimensionless and
+Lorentz invariant; $S/\hbar$ is the simplest scalar built from the path and
+the constants of the theory. This is not a derivation of quantum mechanics,
+but it fixes the phase once the action is known.
+
+The object that carries this phase information is the propagator.
+
+\begin{definition}[Propagator]
+  \label{def:propagator}
+  For a Hamiltonian $H$, the propagator from $(x_a,t_a)$ to $(x_b,t_b)$ is
+  \begin{equation}
+    K(x_b,t_b;x_a,t_a)
+      = \matrixel{x_b}{U(t_b,t_a)}{x_a},
+    \qquad
+    U(t_b,t_a)=\ee^{-\ii H(t_b-t_a)/\hbar}.
+    \label{eq:propagator-def}
+  \end{equation}
+  It evolves wavefunctions according to
+  \begin{equation}
+    \psi(x_b,t_b)=\int \dd x_a\,K(x_b,t_b;x_a,t_a)\,\psi(x_a,t_a),
+    \label{eq:propagator-evolution}
+  \end{equation}
+  and $|K|^2$ is the probability density at $x_b$ for a particle initially
+  localised at $x_a$.
+\end{definition}
+
+\begin{remark}[The factor of $\ii$]
+  \label{rem:propagator-i}
+  Some texts write $G$ for the propagator with an extra factor,
+  $\ii G=\matrixel{x_b}{U}{x_a}$, so that the Schr\"odinger equation takes the
+  form $\ii\partial_tG=HG$ in units $\hbar=1$. Here we keep the standard
+  normalisation \cref{eq:propagator-def}; the factor of $\ii$ is a convention,
+  not additional physics.
+\end{remark}
+
+Because $U$ satisfies $\ii\hbar\partial_tU=HU$, the propagator obeys the
+Schr\"odinger equation in the final variables,
+\begin{equation}
+  \ii\hbar\,\pdv{}{t_b}\,K(x_b,t_b;x_a,t_a)
+   = H\!\left(x_b,-\ii\hbar\,\pdv{}{x_b}\right)K(x_b,t_b;x_a,t_a),
+  \label{eq:propagator-schrodinger}
+\end{equation}
+with the initial condition
+\begin{equation}
+  K(x_b,t_b;x_a,t_a)\longrightarrow \delta(x_b-x_a)
+  \qquad (t_b\to t_a).
+  \label{eq:propagator-initial}
+\end{equation}
+
+For a free particle, $H=p^2/2m$, and the momentum representation gives the
+propagator in closed form. Inserting complete momentum states,
+\begin{equation}
+  \begin{aligned}
+    K_0(x_b,t_b;x_a,t_a)
+     &= \int \frac{\dd p}{2\pi\hbar}\,
+        \braket{x_b}{p}\ee^{-\ii p^2(t_b-t_a)/2m\hbar}
+        \braket{p}{x_a}\\
+     &= \int \frac{\dd p}{2\pi\hbar}\,
+        \exp\!\left[\frac{\ii}{\hbar}p\,(x_b-x_a)
+        -\frac{\ii}{\hbar}\frac{p^2}{2m}(t_b-t_a)\right]\\
+     &= \left(\frac{m}{2\pi\ii\hbar\,(t_b-t_a)}\right)^{1/2}
+        \exp\!\left[\frac{\ii m\,(x_b-x_a)^2}
+        {2\hbar\,(t_b-t_a)}\right].
+  \end{aligned}
+  \label{eq:free-propagator-momentum}
+\end{equation}
+This is the free-particle propagator that the path integral must reproduce.

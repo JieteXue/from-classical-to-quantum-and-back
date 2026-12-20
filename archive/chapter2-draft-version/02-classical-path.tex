@@ -1,0 +1,65 @@
+\section{The Classical Path}
+\label{sec:classical-path}
+
+The path integral is dominated by paths near the classical one. Write a
+general path as the classical path plus a deviation,
+\begin{equation}
+  x(t)=x_{\mathrm{cl}}(t)+\delta x(t),
+  \qquad
+  \delta x(t_a)=\delta x(t_b)=0 .
+  \label{eq:path-fluctuation}
+\end{equation}
+Hamilton's principle says that the first variation of the action vanishes on
+$x_{\mathrm{cl}}$, so the expansion begins at second order:
+\begin{equation}
+  S[x]=S_{\mathrm{cl}}
+      +\frac{1}{2}\int\!\dd t\int\!\dd t'\,
+        \delta x(t)\,
+        \frac{\delta^2S}{\delta x(t)\,\delta x(t')}\,
+        \delta x(t')
+      +O(\delta x^3),
+  \label{eq:action-expansion}
+\end{equation}
+with $S_{\mathrm{cl}}=S[x_{\mathrm{cl}}]$. Each path contributes
+$\ee^{\ii S_{\mathrm{cl}}/\hbar}$ times a phase that varies quadratically
+around the classical path.
+
+For small $\hbar$ the quadratic term oscillates rapidly as $\delta x$ changes,
+and contributions from different deviations cancel in pairs. Only a tube of
+paths around $x_{\mathrm{cl}}$, of width of order $\sqrt{\hbar}$, adds
+coherently. This is the stationary-phase approximation to the path integral.
+
+\begin{keyidea}[The classical path as a saddle]
+  \label{key:classical-saddle}
+  The classical path is not selected because it is the only path. It is
+  selected because it is where the phases stop cancelling. The limit
+  $\hbar\to0$ does not remove the other paths; it narrows the coherent bundle
+  around the classical path until, at classical scales, only that bundle
+  matters.
+\end{keyidea}
+
+The classical limit is therefore not simply $\hbar\to0$. What matters is the
+size of the action compared with $\hbar$. When the action of the process is
+many times $\hbar$, the stationary-phase approximation is accurate and the
+classical path controls the amplitude. When the action is comparable to
+$\hbar$, the neighbouring paths contribute on the same footing, and
+interference is visible.
+
+A simple example is the double slit. The amplitude at a point on the screen is
+the sum of the amplitudes for the two routes,
+\begin{equation}
+  A=A_1+A_2,
+  \qquad
+  A_i\propto\ee^{\ii S_i/\hbar},
+  \label{eq:two-amplitudes}
+\end{equation}
+so the probability is
+\begin{equation}
+  |A|^2=|A_1|^2+|A_2|^2
+        +2|A_1||A_2|\cos\!\left(\frac{\Delta S}{\hbar}\right),
+  \qquad
+  \Delta S=S_2-S_1 .
+  \label{eq:two-slit-interference}
+\end{equation}
+The interference term oscillates with the action difference, and the fringes
+disappear only when the two routes can be distinguished.

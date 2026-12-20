@@ -1,0 +1,109 @@
+\section{The Emergence of the Classical Trajectory}
+\label{sec:classical-trajectory}
+
+Remove the barriers and sum over every path $s(\alpha)$:
+\begin{equation}
+  A_T=A_0\,\ee^{-\ii\omega t}\int\dd\alpha\;
+      \ee^{\ii ks(\alpha)}.
+  \label{eq:path-integral-length}
+\end{equation}
+Near a stationary path,
+\begin{equation}
+  \left.\frac{\dd s}{\dd\alpha}\right|_{\alpha_0}=0,
+  \qquad
+  s(\alpha)=s(\alpha_0)
+    +\frac{1}{2}\left.\frac{\dd^2s}{\dd\alpha^2}\right|_{\alpha_0}
+      (\alpha-\alpha_0)^2+\cdots .
+  \label{eq:stationary-length}
+\end{equation}
+The linear term vanishes: nearby paths have equal phases and add; distant
+paths have rapidly varying phases and cancel. This is the stationary-phase
+argument.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/aligned-vs-random-phasors}
+  \caption{Twelve equal phasors. Left: phases spread around the full circle
+  cancel, giving $A_T=0$. Right: phases within $\pm20^\circ$, added tip to
+  tail, give $|A_T|\simeq11.7$ (in units of one phasor).}
+  \label{fig:aligned-vs-random}
+\end{figure}
+
+For a free particle $s(\alpha)$ is shortest for the straight line. That path
+and its neighbours dominate, so the classical straight-line trajectory emerges
+from the sum.
+
+\begin{example}[Kinked paths]
+  \label{ex:kinked-paths}
+  Kink the path at its midpoint by $D=|n|D_0$, $n=0,\pm1,\pm2,\dots$
+  Pythagoras gives
+  \begin{equation}
+    \left(\frac{s_n}{2}\right)^2
+     =\left(\frac{s_0}{2}\right)^2+(nD_0)^2,
+    \qquad
+    s_n\simeq s_0\left(1+\frac{2n^2D_0^2}{s_0^2}\right)
+    \label{eq:kinked-length}
+  \end{equation}
+  for $|n|D_0\ll s_0$. The $n$-th phasor has phase, relative to the straight
+  path,
+  \begin{equation}
+    \theta_n=\frac{2kD_0^2}{s_0}\,n^2 .
+    \label{eq:kinked-phase}
+  \end{equation}
+  Take $2kD_0^2/s_0=\pi/200$, so $\theta_n=(\pi/200)n^2$: small $|n|$ are
+  aligned, $|n|=10$ gives $90^\circ$, $|n|=20$ gives $360^\circ$. The phasors
+  curl into a Cornu spiral (\cref{fig:cornu-phasor}). The $51$ phasors
+  $|n|\le25$ sum to about $14.5$ times one phasor, against $1$ for the straight
+  path alone.
+\end{example}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/cornu-phasor}
+  \caption{Left: kinked paths of Example~\ref{ex:kinked-paths} between the
+  endpoints $a,b$. Right: cumulative phasors for $|n|\le25$ with
+  $2kD_0^2/s_0=\pi/200$. Colour intensity marks $|n|$; teal: $n=0$ (straight
+  line); copper: total phasor.}
+  \label{fig:cornu-phasor}
+\end{figure}
+
+\begin{keyidea}[Classical path = stationary-phase path]
+  \label{key:classical-stationary}
+  All paths contribute. The amplitude is dominated by paths near the one of
+  stationary phase; other paths cancel by interference.
+\end{keyidea}
+
+\needspace{10\baselineskip}
+\begin{example}[How classical is the path?]
+  \label{ex:how-classical}
+  Since $ks=2\pi s/\lambda$, the reinforcing bundle narrows when
+  \begin{equation}
+    \frac{s}{\lambda}=\frac{ps}{h}=\frac{mvs}{h}\gg1,
+    \label{eq:classicality-ratio}
+  \end{equation}
+  where $\lambda=h/(mv)$: characteristic momentum times size is much larger
+  than $h$, or action $S\sim mvs\gg\hbar$. Numerically, $mvs/h\simeq
+  6.9\times10^{10}$ for a cathode-ray-tube electron ($s=0.5~\text{m}$,
+  $v=10^{8}~\text{m/s}$), $\simeq0.14$ for a hydrogen electron
+  ($10^{-10}~\text{m}$, $10^{6}~\text{m/s}$), and $\simeq4.1\times10^{73}$
+  for the Earth around the Sun ($1.5\times10^{11}~\text{m}$,
+  $3\times10^{4}~\text{m/s}$). Hydrogen is quantum; the Earth is extremely
+  classical. There is no sharp boundary; for the double slit the criterion
+  becomes $\lambda\ll a$ (\cite[Section 5.5]{helliwell2021}).
+\end{example}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/classicality-scales}
+  \caption{Classicality parameter $mvs/h$ on a logarithmic axis for the three
+  cases of Example~\ref{ex:how-classical}: hydrogen-atom electron
+  ($0.14$), cathode-ray-tube electron ($6.9\times10^{10}$), and the Earth
+  orbiting the Sun ($4.1\times10^{73}$). The dashed line marks the crossover
+  near $mvs/h\simeq1$.}
+  \label{fig:classicality-scales}
+\end{figure}
+
+Other paths matter: blocking them changes the amplitude. A knife edge near
+the classical line removes part of the neighbouring bundle and shifts the
+pattern.\sidenote{The amplitude depends on the paths removed, not only on the
+classical path that remains.}

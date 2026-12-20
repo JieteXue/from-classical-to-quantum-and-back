@@ -1,0 +1,132 @@
+\section{Saddle-Point Evaluation}
+\label{sec:saddle-point}
+
+The path integral is dominated by paths near the classical one. This is the
+same mechanism that in the optical case produces the classical ray: the phase
+varies slowly along the classical path and cancels rapidly away from it
+(\cref{fig:sum-over-paths}). We make the statement precise for the free
+particle, where the calculation can be carried out exactly.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/paths}
+  \caption{Every path from $(x_a,t_a)$ to $(x_b,t_b)$ contributes a phase
+  $S[x]/\hbar$. The classical path (copper) is the saddle; nearby paths have
+  nearly the same phase, while paths far from it cancel.}
+  \label{fig:sum-over-paths}
+\end{figure}
+
+\subsection{The Classical Path}
+\label{sec:classical-path}
+
+For a free particle,
+\begin{equation}
+  S[x]=\int_{t_a}^{t_b}\frac{m}{2}\dot x^2\,\dd t .
+  \label{eq:free-action}
+\end{equation}
+The classical path with the prescribed endpoints is the straight line
+\begin{equation}
+  x_{\mathrm{cl}}(t)
+   =x_a+\frac{x_b-x_a}{t_b-t_a}\,(t-t_a),
+  \label{eq:classical-path}
+\end{equation}
+and the action evaluated on it is
+\begin{equation}
+  S_{\mathrm{cl}}
+   =\frac{m}{2}\,\frac{(x_b-x_a)^2}{t_b-t_a}.
+  \label{eq:classical-action-free}
+\end{equation}
+Write a nearby path as
+\begin{equation}
+  x(t)=x_{\mathrm{cl}}(t)+\delta x(t),
+  \qquad
+  \delta x(t_a)=\delta x(t_b)=0.
+  \label{eq:path-fluctuation}
+\end{equation}
+Because the action is quadratic, the expansion terminates at second order:
+\begin{equation}
+  S[x]=S_{\mathrm{cl}}+\frac{m}{2}\int_{t_a}^{t_b}
+       \dot{\delta x}^2\,\dd t .
+  \label{eq:action-expansion}
+\end{equation}
+The linear term vanishes by Hamilton's principle. The whole path integral is
+therefore the classical phase times a Gaussian integral over the
+fluctuations.
+
+\subsection{The Fluctuation Determinant}
+\label{sec:fluctuation-determinant}
+
+Discretise the fluctuation on the same time lattice. With
+$\delta x_i=\delta x(t_i)$ and $i=1,\dots,N-1$,
+\begin{equation}
+  S_{\mathrm{fluct}}
+   =\frac{m}{2\Delta t}\sum_{j,k=1}^{N-1}
+     \delta x_j\,M_{jk}\,\delta x_k,
+  \label{eq:fluctuation-action}
+\end{equation}
+where $M$ is the $(N-1)\times(N-1)$ tridiagonal matrix
+\begin{equation}
+  M=
+  \begin{pmatrix}
+    2 & -1 &        &        \\
+   -1 &  2 & -1     &        \\
+      & -1 & \ddots & -1     \\
+      &    & -1     &  2
+  \end{pmatrix}.
+  \label{eq:fluctuation-matrix}
+\end{equation}
+The Gaussian integral over the $N-1$ fluctuations gives
+\begin{equation}
+  \int\prod_{i=1}^{N-1}\dd\delta x_i\,
+  \ee^{\ii\frac{m}{2\hbar\Delta t}\delta x^{T}M\delta x}
+   =\left(\frac{2\pi\hbar\Delta t}{\ii m}\right)^{(N-1)/2}
+     (\det M)^{-1/2}.
+  \label{eq:fluctuation-integral}
+\end{equation}
+The determinant is elementary. Let $D_n$ be the determinant of the
+$n\times n$ block of the same form. Expanding along the last row gives
+\begin{equation}
+  D_n=2D_{n-1}-D_{n-2},
+  \qquad
+  D_1=2,
+  \qquad
+  D_2=3,
+  \label{eq:determinant-recurrence}
+\end{equation}
+so $D_n=n+1$. With $n=N-1$,
+\begin{equation}
+  \det M=N .
+  \label{eq:determinant-value}
+\end{equation}
+Inserting \eqref{eq:fluctuation-integral} and \eqref{eq:determinant-value}
+into the lattice propagator \eqref{eq:lattice-propagator} gives
+\begin{equation}
+  \begin{aligned}
+    K_0(x_b,t_b;x_a,t_a)
+     &=\lim_{N\to\infty}
+       \left(\frac{m}{2\pi\ii\hbar\Delta t}\right)^{N/2}
+       \left(\frac{2\pi\hbar\Delta t}{\ii m}\right)^{(N-1)/2}\\
+     &\quad\times N^{-1/2}\,
+       \ee^{\ii S_{\mathrm{cl}}/\hbar}.
+  \end{aligned}
+  \label{eq:free-propagator-lattice}
+\end{equation}
+The constants combine to the free-particle normalisation, so
+\begin{equation}
+  K_0(x_b,t_b;x_a,t_a)
+   =\left(\frac{m}{2\pi\ii\hbar\,(t_b-t_a)}\right)^{1/2}
+    \exp\!\left[\frac{\ii m\,(x_b-x_a)^2}
+      {2\hbar\,(t_b-t_a)}\right],
+  \label{eq:free-propagator-saddle}
+\end{equation}
+in agreement with \eqref{eq:free-propagator-momentum}.
+
+\begin{keyidea}[The classical path as a saddle]
+  \label{key:classical-saddle}
+  The classical path is not selected because it is the only path. It is
+  selected because it is where the phase stops cancelling. The path integral
+  keeps all paths, but the Gaussian fluctuations around the saddle are what
+  survive in the $\hbar\to0$ limit. For a quadratic action the Gaussian
+  integral is exact; for a general potential it gives the leading
+  semiclassical approximation.
+\end{keyidea}

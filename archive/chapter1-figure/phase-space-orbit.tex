@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % axes
+  \draw[->, color=lnmuted] (-0.4,0) -- (4.6,0) node[right, font=\small] {$q$};
+  \draw[->, color=lnmuted] (0,-0.4) -- (0,3.2) node[above, font=\small] {$p$};
+
+  % energy ellipse
+  \fill[lnblue!8] (2.2,1.5) ellipse (1.75 and 1.05);
+  \draw[lnblue, thick] (2.2,1.5) ellipse (1.75 and 1.05);
+
+  % a classical orbit (same shape, highlighted)
+  \draw[lncopper, thick, decoration={markings,
+      mark=at position 0.62 with {\arrow{>}}}, postaction={decorate}]
+    (2.2,1.5) ellipse (1.75 and 1.05);
+
+  % quantum scale
+  \draw[lnmuted, dashed] (2.2,1.5) circle (0.28);
+  \node[font=\footnotesize, color=lnmuted] at (2.55,1.86) {$\hbar$ scale};
+
+  % centre and point
+  \fill (2.2,1.5) circle (1.4pt);
+  \fill[lncopper] (0.45,1.5) circle (2pt);
+  \node[font=\footnotesize, below] at (0.45,1.42) {$(q_0,p_0)$};
+
+  \node[font=\small, color=lnblue] at (3.55,2.35) {$H=E$};
+\end{tikzpicture}

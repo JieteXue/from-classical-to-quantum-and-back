@@ -1,0 +1,34 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % barrier
+  \draw[lnmuted, thick] (3.0,0) -- (3.0,1.45);
+  \draw[lnmuted, thick] (3.0,1.95) -- (3.0,2.45);
+  \draw[lnmuted, thick] (3.0,2.95) -- (3.0,4.4);
+  \node[font=\footnotesize, color=lnmuted, below] at (3.0,0)
+    {barrier};
+
+  % screen
+  \draw[lnmuted, thick] (6.2,0) -- (6.2,4.4);
+  \node[font=\footnotesize, color=lnmuted, below] at (6.2,0)
+    {screen};
+
+  % source
+  \fill[lnink] (0.5,2.2) circle (2.2pt);
+  \node[font=\footnotesize, left] at (0.5,2.2) {$S$};
+
+  % paths through the two slits
+  \draw[lnblue, thick] (0.5,2.2) -- (3.0,2.7) -- (6.2,2.05);
+  \draw[lnblue, thick, dashed] (0.5,2.2) -- (3.0,1.7) -- (6.2,2.05);
+
+  % slit labels
+  \node[font=\footnotesize, right, color=lnmuted] at (3.03,2.7) {$1$};
+  \node[font=\footnotesize, right, color=lnmuted] at (3.03,1.7) {$2$};
+
+  % screen point
+  \fill[lncopper] (6.2,2.05) circle (2.2pt);
+  \node[font=\footnotesize, color=lncopper, above left] at (6.25,2.1) {$P$};
+
+  % fringe marks on the screen
+  \foreach \y in {0.5,0.9,1.3,3.1,3.5,3.9} {
+    \draw[lnblue, opacity=0.45] (6.2,\y) -- (6.35,\y);
+  }
+\end{tikzpicture}

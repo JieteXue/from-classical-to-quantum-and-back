@@ -1,0 +1,90 @@
+\section{Equivalence with the Schr\"odinger Equation}
+\label{sec:schrodinger-from-paths}
+
+A sum over paths must reproduce the Schr\"odinger equation if it is to
+describe the same physics. The shortest route to the equation is to take the
+short-time propagator seriously. For an infinitesimal step
+$\varepsilon$, \cref{eq:short-step} reads, with $\eta = q-q'$,
+\begin{equation}
+  K_\varepsilon(q,t+\varepsilon;q',t)
+   = \left(\frac{m}{2\pi \ii\hbar\varepsilon}\right)^{1/2}
+     \exp\!\left[\frac{\ii}{\hbar}
+       \left(\frac{m\eta^2}{2\varepsilon} - V(q)\varepsilon\right)\right].
+  \label{eq:short-time-kernel}
+\end{equation}
+The evolution of a wavefunction over the same step is
+\begin{equation}
+  \psi(q,t+\varepsilon)
+   = \int \dd\eta\; K_\varepsilon(q,t+\varepsilon;q-\eta,t)\,
+     \psi(q-\eta,t).
+  \label{eq:short-time-evolution}
+\end{equation}
+Expanding the wavefunction around $q$,
+\begin{equation}
+  \psi(q-\eta,t)
+   = \psi(q,t) - \eta\,\psi'(q,t)
+     + \frac{\eta^2}{2}\,\psi''(q,t) + O(\eta^3),
+  \label{eq:psi-expansion}
+\end{equation}
+and using the Gaussian moments
+\begin{equation}
+  \begin{aligned}
+    \int \dd\eta\,\ee^{\ii m\eta^2/2\hbar\varepsilon}
+     &= \left(\frac{2\pi \ii\hbar\varepsilon}{m}\right)^{1/2},\\
+    \int \dd\eta\,\eta^2\,\ee^{\ii m\eta^2/2\hbar\varepsilon}
+     &= \frac{\ii\hbar\varepsilon}{m}
+        \left(\frac{2\pi \ii\hbar\varepsilon}{m}\right)^{1/2}.
+  \end{aligned}
+  \label{eq:gaussian-moments}
+\end{equation}
+the odd term drops out and \cref{eq:short-time-evolution} becomes
+\begin{equation}
+  \psi(q,t+\varepsilon)
+   = \psi(q,t) + \frac{\ii\hbar\varepsilon}{2m}\,\psi''(q,t)
+     - \frac{\ii\varepsilon}{\hbar}\,V(q)\,\psi(q,t) + O(\varepsilon^2).
+  \label{eq:psi-short-step}
+\end{equation}
+Subtracting $\psi(q,t)$, dividing by $\varepsilon$, and multiplying by
+$\ii\hbar$ gives the Schr\"odinger equation,
+\begin{equation}
+  \ii\hbar\,\pdv{\psi}{t}
+   = -\frac{\hbar^2}{2m}\,\frac{\partial^2\psi}{\partial q^2} + V(q)\,\psi .
+  \label{eq:schrodinger-from-path}
+\end{equation}
+
+\begin{keyidea}[Two languages, one theory]
+  \label{key:two-languages}
+  The Schr\"odinger equation is the infinitesimal form of the sum over paths.
+  The path integral is a global statement about amplitudes; the differential
+  equation is its local statement. Neither is more fundamental, and the
+  derivation above shows that the factor $\ii\hbar$ in front of the time
+  derivative is the same $\hbar$ that appears in the phase $\ee^{\ii S/\hbar}$.
+\end{keyidea}
+
+The canonical commutator of \cref{eq:canonical-commutator} is present as
+well, though it is easy to miss. Differentiating the free propagator with
+respect to the final position brings down the momentum of the path,
+\begin{equation}
+  -\ii\hbar\,\pdv{}{q_b}\,K_0(q_b,t_b;q_a,t_a)
+   = \frac{m(q_b-q_a)}{t_b-t_a}\,K_0(q_b,t_b;q_a,t_a),
+  \label{eq:momentum-from-kernel}
+\end{equation}
+and the factor multiplying $K_0$ is precisely the classical momentum
+$p=m(q_b-q_a)/(t_b-t_a)$. The operator $-\ii\hbar\partial_q$ extracts the
+momentum carried by a path, and the fact that it does not commute with
+multiplication by $q$ is the operator statement of the canonical bracket. In
+this sense \cref{eq:canonical-commutator} is not added to the path integral;
+it is the algebraic shadow of the Legendre transform $L=p\dot q-H$ that
+defines the action in the first place.
+
+\begin{caution}[Ordering is hidden in the measure]
+  \label{cau:ordering-measure}
+  The derivation used the potential at the endpoint $q$ of each short step.
+  For a Hamiltonian of the form $p^2/2m+V(q)$ the midpoint value changes the
+  result only at higher order, but when the Hamiltonian contains products of
+  $q$ and $p$ different discretisations of the short-time propagator differ by
+  finite terms. The symmetric (midpoint) rule corresponds to Weyl ordering.
+  The path integral therefore does not remove the ordering ambiguity of
+  \cref{rem:ordering}; it stores it in the measure. Two prescriptions that
+  look equally natural in the continuum can define different quantum theories.
+\end{caution}

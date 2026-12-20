@@ -1,0 +1,105 @@
+\section{Form of the Probability Amplitude}
+\label{sec:form-amplitude}
+
+A photon travelling through an optical system does not choose a single route.
+The amplitude to arrive at a point is built from every route the light can
+take; this optical presentation of the path integral is the one Feynman gives
+in \cite{feynman1985}. Along a route of optical length $L$ the phase is
+\begin{equation}
+  \phi_{\text{light}}=\frac{2\pi}{\lambda}\,L=kL .
+  \label{eq:optical-phase}
+\end{equation}
+For a light ray the action $\int \bm p\cdot\dd\bm q$ is proportional to the
+optical path, so the same statement reads
+\begin{equation}
+  \phi_{\text{light}}=\frac{S}{\hbar},
+  \qquad
+  S=\int \bm p\cdot\dd\bm q .
+  \label{eq:light-action-phase}
+\end{equation}
+
+We now ask the same question for a particle. A free particle of momentum $p$
+and energy $E$ is described by a de Broglie wave
+$\psi\propto\ee^{\ii(pq-Et)/\hbar}$. Along a path $x(t)$ the phase therefore
+accumulates as
+\begin{equation}
+  \phi=\frac{1}{\hbar}\int_{t_a}^{t_b}\bigl(p\,\dot x-E\bigr)\dd t
+      =\frac{S[x]}{\hbar},
+  \label{eq:action-phase}
+\end{equation}
+where
+\begin{equation}
+  S[x]=\int_{t_a}^{t_b}L(x,\dot x,t)\,\dd t
+      =\int_{t_a}^{t_b}\bigl(p\,\dot x-H\bigr)\dd t
+  \label{eq:action}
+\end{equation}
+is the classical action on that path.
+
+Three requirements single out $S/\hbar$ as the phase. It must depend on the
+path, it must be dimensionless, and it must be a Lorentz scalar. The action is
+the simplest quantity built from the trajectory and the constants of the
+theory that meets all three; for a relativistic particle, for instance,
+$S=-mc^2\int\dd\tau$ is proportional to the proper time.
+\sidenote{This does not prove the rule. The real test is that the resulting
+amplitude reproduces the Schr\"odinger equation, which it does.}
+
+The object that carries this phase is the probability amplitude.
+
+\begin{definition}[Probability amplitude]
+  \label{def:amplitude}
+  The amplitude for a particle to go from $(x_a,t_a)$ to $(x_b,t_b)$ is the
+  coherent sum of the phase factors of all paths with those endpoints,
+  \begin{equation}
+    K(x_b,t_b;x_a,t_a)
+     =\sum_{\text{paths}}\ee^{\ii S[x]/\hbar}.
+    \label{eq:feynman-sum}
+  \end{equation}
+  The probability of arrival is $|K|^2$. The sum is over every path, not only
+  the classical one.
+\end{definition}
+
+The rule goes back to Dirac's Lagrangian formulation of quantum mechanics
+\cite{dirac1933} and was developed into a calculational scheme by Feynman
+\cite{feynman1948}; the standard textbook treatment is \cite{feynmanhibbs1965}.
+
+\begin{keyidea}[Amplitudes add, probabilities do not]
+  \label{key:amplitudes-add}
+  If a process can happen in several ways, the amplitudes for the alternatives
+  are added first. The probability is the squared modulus of the sum, so the
+  alternatives can interfere. This is the difference between quantum
+  mechanics and a classical mixture of routes.
+\end{keyidea}
+
+Equation~\eqref{eq:feynman-sum} is a shorthand. A precise definition divides
+the time interval into $N$ steps and integrates over the intermediate
+positions,
+\begin{equation}
+  K=\lim_{N\to\infty}
+    \left(\frac{m}{2\pi\ii\hbar\Delta t}\right)^{N/2}
+    \int\prod_{i=1}^{N-1}\dd x_i\,
+    \exp\!\left(\frac{\ii}{\hbar}S_N\right),
+  \label{eq:lattice-amplitude}
+\end{equation}
+where $S_N$ is the lattice approximation to the action. The normalisation is
+part of the measure; it is not part of the physics of the phase.
+The continuum notation is
+\begin{equation}
+  K=\int_{x(t_a)=x_a}^{x(t_b)=x_b}\mathcal{D}x\;
+    \ee^{\ii S[x]/\hbar}.
+  \label{eq:path-integral}
+\end{equation}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/paths}
+  \caption{Every path from $(x_a,t_a)$ to $(x_b,t_b)$ contributes a phase
+  $S[x]/\hbar$. The classical path (copper) is the one around which nearby
+  paths have nearly the same phase; far from it the phases cancel.}
+  \label{fig:sum-over-paths}
+\end{figure}
+
+The sum is organised by the action. Near the classical path the action varies
+slowly, so neighbouring paths add with nearly the same phase. Away from the
+classical path the action changes by many multiples of $\hbar$ between
+neighbouring paths, and the contributions cancel. This is the mechanism that
+recovers classical mechanics.

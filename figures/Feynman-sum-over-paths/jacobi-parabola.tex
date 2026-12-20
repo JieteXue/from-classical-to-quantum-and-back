@@ -1,0 +1,36 @@
+\begin{tikzpicture}[>=Stealth, line cap=round, line join=round]
+  \draw[->, color=lnmuted] (-3.6,0) -- (3.8,0) node[right, font=\small] {$x$};
+  \draw[->, color=lnmuted] (0,-0.32) -- (0,3.05) node[above, font=\small] {$y$};
+
+  % trial paths through the same endpoints
+  \draw[lncopper!55, dashed, line width=0.9pt] plot[domain=-2.9:2.9, samples=80]
+    (\x, {0.416 + 2.55*(1-(\x/2.9)^2)});
+  \draw[lnteal!65, dashed, line width=0.9pt] plot[domain=-2.9:2.9, samples=80]
+    (\x, {0.416 + 1.38*(1-(\x/2.9)^2)});
+
+  % stationary path
+  \draw[lnblue, very thick] plot[domain=-2.9:2.9, samples=90]
+    (\x, {2.35 - 0.23*\x*\x});
+
+  % endpoints
+  \fill[white] (-2.9,0.416) circle (3.4pt);
+  \fill[lnink] (-2.9,0.416) circle (2pt);
+  \fill[white] (2.9,0.416) circle (3.4pt);
+  \fill[lnink] (2.9,0.416) circle (2pt);
+  \node[font=\footnotesize, below left] at (-2.9,0.42) {$a$};
+  \node[font=\footnotesize, below right] at (2.9,0.42) {$b$};
+
+  % apex and tangent
+  \fill[lncopper] (0,2.35) circle (2.2pt);
+  \draw[lncopper, dashed] (-1.1,2.35) -- (1.1,2.35);
+  \node[font=\footnotesize, color=lncopper, anchor=south east] at (-0.15,2.43)
+    {$(0,y_0)$};
+  \node[font=\footnotesize, color=lncopper, anchor=south west] at (1.05,2.50)
+    {horizontal tangent};
+
+  % legend
+  \draw[lnblue, very thick] (-3.55,-0.48) -- (-3.12,-0.48);
+  \node[font=\scriptsize, color=lnblue, anchor=west] at (-3.06,-0.48) {stationary $J$};
+  \draw[lncopper!60, dashed, line width=0.9pt] (-1.0,-0.48) -- (-0.57,-0.48);
+  \node[font=\scriptsize, color=lnmuted, anchor=west] at (-0.51,-0.48) {trial paths};
+\end{tikzpicture}

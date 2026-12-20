@@ -1,0 +1,82 @@
+\section{Why Hamilton's Principle?}
+\label{sec:hamilton-principle}
+
+We have assigned a path the phase $S/\hbar$, with $S=\int L\,\dd t$. Two
+points make this concrete: the Lagrangian $L$ comes from summing over momenta
+at each step, and the stationarity of $S$ makes the classical path dominate.
+
+\paragraph{From momentum sum to the Lagrangian.}
+For one short step $\Delta t$, with $\dd q=\dot q\Delta t$, the local
+canonical phase is $(p\dot q-H)\Delta t/\hbar$ with
+\begin{equation}
+  \Delta A\propto\exp\!\left[\frac{\ii\Delta t}{\hbar}
+    \left(p\dot q-H\right)\right],
+  \qquad
+  H=\frac{p^2}{2m}+U(q).
+  \label{eq:short-step-amplitude}
+\end{equation}
+Since Rule 2 sums over paths and momenta, at each step we sum over $p$:
+\begin{equation}
+  \int_{-\infty}^{\infty}\dd p\,
+  \exp\!\left[\frac{\ii\Delta t}{\hbar}
+    \left(p\dot q-\frac{p^2}{2m}-U(q)\right)\right].
+  \label{eq:momentum-integral}
+\end{equation}
+Complete the square:
+\begin{equation}
+  \begin{aligned}
+    p\dot q-\frac{p^2}{2m}
+     &=-\frac{(p-m\dot q)^2}{2m}+\frac{m\dot q^2}{2},\\
+    \Delta A
+     &\propto
+     \exp\!\left[\frac{\ii\Delta t}{\hbar}
+       \left(\frac{m\dot q^2}{2}-U(q)\right)\right]
+     \int_{-\infty}^{\infty}\dd p\,
+     \exp\!\left[-\frac{\ii\Delta t}{2m\hbar}(p-m\dot q)^2\right].
+  \end{aligned}
+  \label{eq:complete-square}
+\end{equation}
+The Gaussian integral
+\begin{equation}
+  \int_{-\infty}^{\infty}\dd p\,
+  \exp\!\left[-\frac{\ii\Delta t}{2m\hbar}(p-m\dot q)^2\right]
+   =\left(\frac{2\pi m\hbar}{\ii\Delta t}\right)^{1/2}
+  \label{eq:momentum-gaussian}
+\end{equation}
+leaves (the prefactor is absorbed into the proportionality constant)
+\begin{equation}
+  \Delta A\propto
+  \exp\!\left[\frac{\ii}{\hbar}\Delta t
+    \left(\frac{m\dot q^2}{2}-U(q)\right)\right]
+   =\exp\!\left(\frac{\ii}{\hbar}\Delta t\,L\right),
+  \qquad
+  L=\frac{m\dot q^2}{2}-U(q).
+  \label{eq:short-step-lagrangian}
+\end{equation}
+Multiplying all short steps by phase additivity \eqref{eq:phase-additivity}
+gives
+\begin{equation}
+  A\propto\exp\!\left(\frac{\ii}{\hbar}\int_a^b L\,\dd t\right)
+   =\ee^{\ii S/\hbar},
+  \qquad
+  A_T=\text{constant}\times\sum_{\text{paths}}\ee^{\ii S/\hbar}.
+  \label{eq:path-sum-action}
+\end{equation}
+
+\paragraph{Stationary phase = Hamilton's principle.}
+Near a path with $\delta S=0$ the phases agree to first order and add; away
+from it they vary rapidly and cancel. Thus the sum over paths selects
+$\delta S=0$: the classical path is the stationary-action path, which is
+Hamilton's principle.
+
+\begin{keyidea}[Classical mechanics from constructive interference]
+  \label{key:hamilton-from-paths}
+  Hamilton's principle is the stationary-phase limit of the sum over paths.
+  The momentum sum turns the local phase $p\dot q-H$ into the Lagrangian $L$.
+\end{keyidea}
+
+\begin{caution}[Stationary, not necessarily minimal]
+  \label{cau:stationary-not-minimal}
+  The classical path may minimize, maximize, or saddle $S$. Only the
+  vanishing of the first variation is used.
+\end{caution}

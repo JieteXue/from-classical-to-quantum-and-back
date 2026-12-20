@@ -1,0 +1,24 @@
+% !TEX program = xelatex
+% !TEX root = main.tex
+\documentclass[oneside]{styles/lecturenote}
+
+% --- Project configuration -------------------------------------------------
+\input{config/metadata}   % title page: title, authors, affiliation, version
+\input{config/packages}   % extra packages and bibliography
+\input{config/notation}   % shared symbols and operators
+
+\begin{document}
+
+\maketitle
+
+\frontmatter
+\tableofcontents
+\input{frontmatter/preface}
+
+\mainmatter
+\input{chapters/Feynman-sum-over-paths/chapter}
+
+\backmatter
+\printbibliography
+
+\end{document}

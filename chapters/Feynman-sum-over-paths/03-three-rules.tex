@@ -1,0 +1,155 @@
+\section{Feynman's Three Rules}
+\label{sec:three-rules}
+
+\paragraph{Guessing the phase.}
+A particle moving from $a$ to $b$ traces a worldline $x^\mu(\lambda)$. Its
+amplitude should carry a phase $\phi$ with three properties:
+\begin{enumerate}
+  \item it is a Lorentz scalar;
+  \item it is additive along the worldline, so that a multi-step path
+        factorizes into phases;
+  \item it is built from the particle's motion.
+\end{enumerate}
+
+Take time as the zeroth coordinate, $x^\mu=(t,\bm q)$. The momentum conjugate
+to $\bm q$ is the canonical momentum $\bm p=\partial L/\partial\dot{\bm q}$,
+and the momentum conjugate to $t$ is $-H$. Together they form the covariant
+canonical four-momentum
+\begin{equation}
+  p_\mu=(-H,\bm p),
+  \qquad
+  H=\bm p\cdot\dot{\bm q}-L .
+  \label{eq:canonical-four-momentum}
+\end{equation}
+(With the opposite metric signature all components flip sign.) On shell for a
+free particle $H=E$, so $p_\mu$ is the usual energy--momentum four-vector;
+with a potential or electromagnetic field it is the \emph{canonical}
+four-momentum, not the kinetic one. Contracting with the displacement
+$\dd x^\mu=(\dd t,\dd\bm q)$ gives
+\begin{equation}
+  p_\mu\,\dd x^\mu
+   =\bm p\cdot\dd\bm q-H\,\dd t
+   =L\,\dd t .
+  \label{eq:covariant-phase}
+\end{equation}
+This is the simplest Lorentz scalar linear in the motion variables. Summing
+along the worldline and dividing by $\hbar$ gives a dimensionless phase:
+\begin{equation}
+  \phi=\frac{1}{\hbar}\int_a^b p_\mu\,\dd x^\mu
+      =\frac{1}{\hbar}\int_a^b
+        \bigl(\bm p\cdot\dd\bm q-H\,\dd t\bigr)
+      =\frac{1}{\hbar}\int_a^b L\,\dd t
+       \equiv\frac{S}{\hbar}.
+  \label{eq:phase-guess}
+\end{equation}
+The covariant scalar $p_\mu\dd x^\mu$ is therefore precisely the action
+differential; for a free relativistic particle its integral is the standard
+worldline action (with our overall sign convention). This gives the guess
+\begin{equation}
+  A=A(t_0)\,\ee^{\ii S/\hbar}:\quad
+  \text{a path carries the phase of its classical action.}
+  \label{eq:action-amplitude-guess}
+\end{equation}
+
+Now compare with de Broglie. For constant $p,H=E$ parallel to the
+displacement, the integral is $ps-Et$; writing $k=p/\hbar$ and
+$\omega=E/\hbar$,
+\begin{equation}
+  \phi=\frac{ps-Et}{\hbar}=ks-\omega t .
+  \label{eq:constant-phase}
+\end{equation}
+The free de Broglie phase is thus a special case, and it fixes the overall
+coefficient $1/\hbar$ in \eqref{eq:phase-guess}. Classical mechanics also
+says that the classical path makes $S$ stationary, $\delta S=0$; so if every
+path carries $S/\hbar$, stationary phase picks out the classical trajectory
+(\cref{sec:classical-trajectory}).
+
+\begin{keyidea}[The guess]
+  \label{key:phase-is-action}
+  Lorentz covariance and additivity give the scalar phase
+  $\phi=\hbar^{-1}\int p_\mu\dd x^\mu=S/\hbar$, with canonical
+  $p_\mu=(-H,\bm p)$. De Broglie is the free check:
+  $(ps-Et)/\hbar=ks-\omega t$.
+\end{keyidea}
+
+\paragraph{Feynman's rules.}
+With the phase in hand, the prescription is just three rules.
+
+\needspace{18\baselineskip}
+\begin{definition}[The three rules]
+  \label{def:three-rules}
+  For a particle going from a source $a$ to a detector $b$:
+  \begin{enumerate}
+    \item The amplitude for one path is
+          \begin{equation}
+            A=A(t_0)\,\ee^{\ii\phi},
+            \qquad
+            \phi=\frac{1}{\hbar}\int_a^b
+              \bigl(\bm p\cdot\dd\bm q-H\,\dd t\bigr)
+              =\frac{S}{\hbar}.
+            \label{eq:phase-rule}
+          \end{equation}
+    \item The total amplitude is the sum over all available paths,
+          \begin{equation}
+            A_T=A_1+A_2+\cdots,
+            \label{eq:sum-rule}
+          \end{equation}
+          with the same endpoints $a$ and $b$ for every path.
+    \item The probability is the squared modulus of the total amplitude,
+          \begin{equation}
+            P=|A_T|^2=A_T^*A_T .
+            \label{eq:probability-rule}
+          \end{equation}
+  \end{enumerate}
+\end{definition}
+
+Because the integral is additive, a path cut at intermediate points
+$b,c,\dots$ gives
+\begin{equation}
+  \phi=\phi_1+\phi_2+\cdots,
+  \qquad
+  A=A(t_0)\,\ee^{\ii\phi_1}\ee^{\ii\phi_2}\cdots .
+  \label{eq:phase-additivity}
+\end{equation}
+Each segment multiplies the amplitude by a phase factor.
+
+For a monoenergetic beam ($E$ and $p$ constant), all paths have the same
+$|A_0|$ and
+\begin{equation}
+  A_T=A_0\,\ee^{-\ii\omega t}\sum_{\text{paths}}\ee^{\ii ks_j},
+  \qquad
+  k=\frac{p}{\hbar},
+  \quad
+  \omega=\frac{E}{\hbar},
+  \label{eq:monoenergetic-sum}
+\end{equation}
+where $s_j$ is the length of path $j$. Paths may zig-zag, loop, or go back and
+forth as long as no barrier blocks them. An amplitude is a phasor
+(\cref{fig:phasors}); adding amplitudes is vector addition.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/phasors}
+  \caption{Two path amplitudes added as phasors; the resultant depends on
+  their phase difference.}
+  \label{fig:phasors}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/paths}
+  \caption{Every path from $a$ to $b$ contributes $S/\hbar$. The classical
+  path (copper) has neighbouring paths of nearly equal phase.}
+  \label{fig:sum-over-paths}
+\end{figure}
+
+\begin{keyidea}[Amplitudes add, probabilities do not]
+  \label{key:amplitudes-add}
+  Alternatives add as amplitudes. A classical mixture would add probabilities
+  and show no interference.
+\end{keyidea}
+
+The sum runs over paths and momenta (phase space). Below we keep the subset
+with constant $p,E$ and $\bm p\parallel\dd\bm q$. There is no definite
+trajectory between $a$ and $b$; only the probability is predicted, and the
+amplitudes interfere.

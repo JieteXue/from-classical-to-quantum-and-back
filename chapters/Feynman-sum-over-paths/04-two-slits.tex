@@ -1,0 +1,99 @@
+\section{Two Slits and Diffraction, Revisited}
+\label{sec:two-slits}
+
+Allow only two paths from the source $S$ to a screen point $P$, one through
+each slit (\cref{fig:two-slits}). Both have amplitude magnitude $A_0$:
+\begin{equation}
+  A_T=A_0\,\ee^{-\ii\omega t}
+      \left(\ee^{\ii ks_1}+\ee^{\ii ks_2}\right),
+  \label{eq:two-slit-amplitude}
+\end{equation}
+\begin{equation}
+  \begin{aligned}
+    P=|A_T|^2
+     &=|A_0|^2
+       \left(\ee^{-\ii ks_1}+\ee^{-\ii ks_2}\right)
+       \left(\ee^{\ii ks_1}+\ee^{\ii ks_2}\right)\\
+     &=4|A_0|^2\cos^2\!\left(\frac{k(s_2-s_1)}{2}\right).
+  \end{aligned}
+  \label{eq:two-slit-probability}
+\end{equation}
+Far from the slits, $s_2-s_1=d\sin\theta$, so
+\begin{equation}
+  P(\theta)=P(0)\cos^2\!\left(\frac{\pi d\sin\theta}{\lambda}\right),
+  \qquad
+  \lambda=\frac{h}{p},
+  \label{eq:two-slit-fringes}
+\end{equation}
+with maxima at $d\sin\theta=n\lambda$. This is the classical pattern
+\eqref{eq:classical-fringes} with intensity replaced by probability. It agrees
+with the photon and helium data of \cref{sec:two-slit-experiments} when
+$\lambda$ is not too small compared with the apparatus.
+
+\paragraph{Finite slit width.}
+Each strip $\dd y$ inside a slit contributes a path of length
+$s_0+y\sin\theta$ (\cite[Section 5.4]{helliwell2021}). Adding all strips,
+\begin{equation}
+  A_{\text{slit}}
+   \propto\int_0^a \dd y\;\ee^{\ii k(s_0+y\sin\theta)-\ii\omega t}
+   \propto\frac{\ee^{\ii ka\sin\theta}-1}{\ii k\sin\theta}
+   \propto a\,\ee^{\ii\alpha}\,\frac{\sin\alpha}{\alpha},
+  \label{eq:slit-integral}
+\end{equation}
+where
+\begin{equation}
+  \alpha=\frac{ka\sin\theta}{2}=\frac{\pi a\sin\theta}{\lambda},
+  \qquad
+  P_{\text{slit}}(\theta)
+   =P_{\max}\left(\frac{\sin\alpha}{\alpha}\right)^2 .
+  \label{eq:single-slit-amplitude}
+\end{equation}
+This is the single-slit diffraction pattern
+(\cref{eq:single-slit-amplitude}). It has its first zeros at
+$\alpha=\pm\pi$, i.e.\ $\sin\theta_0=\lambda/a$
+(\cite[Section 5.4]{helliwell2021}), so for small angles the central peak has
+screen half-width
+\begin{equation}
+  \sin\theta_0=\frac{\lambda}{a},
+  \qquad
+  \Delta x_{1/2}\simeq D\,\theta_0=\frac{D\lambda}{a}.
+  \label{eq:single-slit-zero}
+\end{equation}
+For two finite slits the single-slit amplitude multiplies the two-path sum:
+\begin{equation}
+  P(\theta)
+   =P_{\max}\cos^2\beta
+     \left(\frac{\sin\alpha}{\alpha}\right)^2,
+  \qquad
+  \beta=\frac{\pi d\sin\theta}{\lambda},
+  \quad
+  \alpha=\frac{\pi a\sin\theta}{\lambda}.
+  \label{eq:combined-pattern}
+\end{equation}
+Fast $\cos^2\beta$ fringes sit inside the slow diffraction envelope
+(\cref{fig:double-slit-envelope}).
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/double-slit-envelope}
+  \caption{Pattern \eqref{eq:combined-pattern} for $a=d/4$ in the variable
+  $u=x/x_{1/2}$, $x_{1/2}=D\lambda/a$. Solid: probability; dashed: envelope;
+  dotted: first zeros $u=\pm1$. Here $\beta=4\alpha=4\pi u$.}
+  \label{fig:double-slit-envelope}
+\end{figure}
+
+\paragraph{Classical limit.}
+For $\lambda$ comparable to $a$ and $d$, the envelope is broad and contains
+many fringes: both slits contribute coherently. For $\lambda\ll a$, the
+envelope width $D\lambda/a$ shrinks. When the beam behind each slit becomes
+narrower than $d$, the two beams no longer overlap and the pattern approaches
+two classical bunches. For example, with $a=d/4$ and $D=1000d$, reducing
+$\lambda$ by a factor $20$ changes $x_{1/2}=D\lambda/a$ from $10d$ to $d/2$:
+one broad envelope becomes two separated peaks
+(\cite[Section 5.4]{helliwell2021}).
+
+\begin{keyidea}[Quantum versus classical]
+  \label{key:two-slit-limit}
+  One sum over paths gives both fringes and two classical bunches. The
+  crossover is set by $\lambda/a$, not by a change in the laws of motion.
+\end{keyidea}

@@ -1,0 +1,106 @@
+\section{Coherent-State Path Integral}
+\label{sec:coherent-states}
+
+For the harmonic oscillator the path integral can be written directly in
+phase space. The natural states are coherent states, which are the quantum
+states closest to classical phase-space points. They make the classical
+Lagrangian $p\dot q-H$ appear without any separate semiclassical argument.
+
+Consider the oscillator
+\begin{equation}
+  H=\hbar\omega\,a^\dagger a,
+  \qquad
+  [a,a^\dagger]=1 .
+  \label{eq:oscillator-hamiltonian}
+\end{equation}
+A coherent state $|\alpha\rangle$ is an eigenstate of the annihilation
+operator,
+\begin{equation}
+  a|\alpha\rangle=\alpha|\alpha\rangle,
+  \qquad
+  |\alpha\rangle
+   =\ee^{-|\alpha|^2/2}\sum_{n=0}^{\infty}
+     \frac{\alpha^n}{\sqrt{n!}}\,|n\rangle .
+  \label{eq:coherent-state}
+\end{equation}
+The coherent states form an overcomplete basis. In terms of
+$\alpha=x+\ii y$ and the measure $\dd^2\alpha=\dd x\,\dd y$,
+\begin{equation}
+  \int\frac{\dd^2\alpha}{\pi}\,|\alpha\rangle\langle\alpha|=1 .
+  \label{eq:coherent-resolution}
+\end{equation}
+To see this, insert \eqref{eq:coherent-state} and integrate in polar
+coordinates $\alpha=r\ee^{\ii\theta}$. The angular integral enforces equal
+occupation numbers, and the radial integral
+$\int_0^\infty r\,\dd r\,\ee^{-r^2}r^{2n}=n!/2$ gives
+\begin{equation}
+  \int\frac{\dd^2\alpha}{\pi}\,|\alpha\rangle\langle\alpha|
+   =\sum_{n=0}^{\infty}|n\rangle\langle n|=1 .
+  \label{eq:coherent-resolution-proof}
+\end{equation}
+The inner product follows from the same expansion:
+\begin{equation}
+  \langle\alpha|\beta\rangle
+   =\exp\!\left[-\frac12\bigl(|\alpha|^2+|\beta|^2\bigr)
+     +\alpha^*\beta\right].
+  \label{eq:coherent-inner-product}
+\end{equation}
+
+The propagator in the coherent-state basis is
+\begin{equation}
+  K(\alpha_b,t_b;\alpha_a,t_a)
+   =\matrixel{\alpha_b}{U(t_b,t_a)}{\alpha_a}.
+  \label{eq:coherent-propagator}
+\end{equation}
+Slice time into $N$ steps and insert the resolution
+\eqref{eq:coherent-resolution} at each intermediate time:
+\begin{equation}
+  K=\lim_{N\to\infty}
+    \int\prod_{i=1}^{N-1}\frac{\dd^2\alpha_i}{\pi}\,
+    \prod_{i=1}^{N}
+    \matrixel{\alpha_i}{\ee^{-\ii H\Delta t/\hbar}}{\alpha_{i-1}},
+  \label{eq:coherent-lattice}
+\end{equation}
+with $\alpha_0=\alpha_a$ and $\alpha_N=\alpha_b$. For one short step,
+\begin{equation}
+  \matrixel{\alpha_i}{\ee^{-\ii H\Delta t/\hbar}}{\alpha_{i-1}}
+   =\ee^{-\ii\omega\Delta t\,\alpha_i^*\alpha_i}
+    \langle\alpha_i|\alpha_{i-1}\rangle .
+  \label{eq:coherent-short-time}
+\end{equation}
+Writing $\alpha_{i-1}=\alpha_i-\Delta t\,\dot\alpha_i$ in the inner product
+\eqref{eq:coherent-inner-product} gives, to first order in $\Delta t$,
+\begin{equation}
+  \langle\alpha_i|\alpha_{i-1}\rangle
+   =\exp\!\left[\frac{\Delta t}{2}
+     \bigl(\alpha_i\dot\alpha_i^*-\alpha_i^*\dot\alpha_i\bigr)
+     +O(\Delta t^2)\right].
+  \label{eq:coherent-inner-expanded}
+\end{equation}
+Therefore
+\begin{equation}
+  K=\int\mathcal{D}[\alpha,\alpha^*]\;
+    \exp\!\left(\frac{\ii}{\hbar}\int_{t_a}^{t_b}L\,\dd t\right),
+  \label{eq:coherent-path-integral}
+\end{equation}
+with
+\begin{equation}
+  L=\frac{\ii\hbar}{2}
+    \bigl(\alpha^*\dot\alpha-\alpha\dot\alpha^*\bigr)
+    -\hbar\omega\,\alpha^*\alpha .
+  \label{eq:coherent-lagrangian}
+\end{equation}
+With $q=\sqrt{\hbar/(2m\omega)}\,(\alpha+\alpha^*)$ and
+$p=\ii\sqrt{m\hbar\omega/2}\,(\alpha^*-\alpha)$,
+\eqref{eq:coherent-lagrangian} is $p\dot q-H$ up to a total time derivative.
+The measure is
+$\mathcal{D}[\alpha,\alpha^*]=\prod_i\dd^2\alpha_i/\pi^{N-1}$ in the
+lattice limit.
+
+\begin{keyidea}[Phase-space paths]
+  \label{key:phase-space-paths}
+  Coherent states give a sum over phase-space trajectories, not just
+  positions. The measure $\dd^2\alpha/\pi$ is the symplectic volume, and
+  \eqref{eq:coherent-lagrangian} is $p\dot q-H$ up to a total derivative.
+  This is the classical Lagrangian written in quantum variables.
+\end{keyidea}

@@ -1,0 +1,79 @@
+\section{The Free Particle}
+\label{sec:free-particle}
+
+For a free particle, $V=0$ and the lattice action
+\eqref{eq:lattice-action} is a quadratic form in the $q_k$. The integrals in
+\eqref{eq:lattice-propagator} are therefore Gaussian and can be done one after
+another. Writing $a=t_{k+1}-t_k$ and $b=t_k-t_{k-1}$, the identity is
+\begin{equation}
+  \begin{aligned}
+    &\int \dd q_k\,
+    \exp\!\left\{\frac{\ii m}{2\hbar}\left[
+      \frac{(q_{k+1}-q_k)^2}{a}
+      + \frac{(q_k-q_{k-1})^2}{b}\right]\right\}\\
+    &\qquad =
+    \left(\frac{2\pi\hbar\,ab}{\ii m\,(a+b)}\right)^{1/2}
+    \exp\!\left[\frac{\ii m}{2\hbar}
+      \frac{(q_{k+1}-q_{k-1})^2}{a+b}\right].
+  \end{aligned}
+  \label{eq:gaussian-recursion}
+\end{equation}
+shows that each integration merges two time intervals into one. Applying it
+$N-1$ times collapses the whole chain into a single short-time factor with
+$t_b-t_a = N\varepsilon$:
+
+\begin{equation}
+  K_0(q_b,t_b;q_a,t_a)
+   = \left(\frac{m}{2\pi \ii\hbar\,(t_b-t_a)}\right)^{1/2}
+     \exp\!\left[\frac{\ii m\,(q_b-q_a)^2}{2\hbar\,(t_b-t_a)}\right].
+  \label{eq:free-propagator}
+\end{equation}
+
+Three properties of \cref{eq:free-propagator} confirm that the normalisation
+and the measure are correct.
+
+\begin{enumerate}
+  \item \emph{Initial condition.} As $t_b\to t_a$ the rapidly oscillating
+        exponential behaves as a delta function,
+        $K_0 \to \delta(q_b-q_a)$.
+  \item \emph{Composition.} Propagating from $t_1$ to $t_2$ and then from
+        $t_2$ to $t_3$ and integrating over the intermediate position gives
+        the propagator from $t_1$ to $t_3$:
+        \begin{equation}
+          \int \dd q_2\,
+          K_0(q_3,t_3;q_2,t_2)\,K_0(q_2,t_2;q_1,t_1)
+          = K_0(q_3,t_3;q_1,t_1).
+          \label{eq:free-composition}
+        \end{equation}
+        The Gaussian integral over $q_2$ reproduces the combined time
+        $t_3-t_1$, exactly as the path sum requires.
+  \item \emph{Uniform probability.} The modulus
+        $|K_0|^2 = m/\bigl(2\pi\hbar\,(t_b-t_a)\bigr)$ does not depend on
+        $q_b-q_a$. All final positions are equally likely, as they must be for
+        a free particle released from a definite position.
+\end{enumerate}
+
+Together these checks fix the normalisation and the phase of the free
+propagator. They also show that the path integral defines a unitary evolution:
+composition is the semigroup property of $U(t_b,t_a)$, and the delta-function
+limit is the initial condition.
+
+\needspace{16\baselineskip}
+\begin{example}[Spreading of a Gaussian wave packet]
+  \label{ex:gaussian-spreading}
+  Take as initial state a Gaussian of width $\sigma$ centred at the origin,
+  \begin{equation}
+    \psi(q,0) = (2\pi\sigma^2)^{-1/4}\,
+                \exp\!\left(-\frac{q^2}{4\sigma^2}\right).
+  \end{equation}
+  Evolving it with \cref{eq:free-propagator} gives a Gaussian whose width
+  grows with time,
+  \begin{equation}
+    \sigma(t)^2 = \sigma^2 + \left(\frac{\hbar t}{2m\sigma}\right)^2 .
+    \label{eq:gaussian-width}
+  \end{equation}
+  In the path picture this spreading is not caused by any force: the particle
+  takes every route, and the routes that end far from the origin arrive with
+  phases that no longer cancel. The quantum width is the size of the bundle of
+  paths that remain coherent.
+\end{example}

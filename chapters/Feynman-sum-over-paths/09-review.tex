@@ -1,0 +1,56 @@
+\needspace{18\baselineskip}
+\section{Review questions}
+\label{sec:review}
+
+\begin{enumerate}
+  \item Using $p_\mu=(-H,\bm p)$, verify $p_\mu\dd x^\mu=L\,\dd t$. Why does
+        summing over momentum at each short step produce a phase
+        proportional to $L\,\Delta t$?
+  \item For a free particle with constant $p,E$, what is the phase of a path
+        of length $s$ and time $t$? How is it related to the de Broglie
+        wavelength and frequency?
+  \item Two slits have $a=d/4$ and a screen is at distance $D$. Write the
+        probability $P(\theta)$, locate the first zero of the diffraction
+        envelope, and explain what happens to the pattern when $\lambda$ is
+        reduced by a factor $20$ while $D=1000d$.
+  \item Why do paths far from the stationary-action path cancel, while a
+        narrow bundle around it adds? Relate your answer to $\delta S=0$ and
+        the Taylor expansion of $S$ around the classical path.
+  \item Estimate $mvs/h$ for a $0.145~\text{kg}$ baseball moving at
+        $40~\text{m/s}$ over $s=1~\text{m}$. Is its motion classical? What
+        length would replace $s$ for a double-slit experiment?
+  \item State the quantities made stationary in Fermat's principle, Jacobi's
+        principle and Hamilton's principle. How are the three related?
+\end{enumerate}
+
+\paragraph{Short answers.}
+{\small
+\begin{enumerate}
+  \item $p_\mu\dd x^\mu=-H\,\dd t+\bm p\cdot\dd\bm q=L\,\dd t$. The momentum
+        integral
+        $\int\dd p\,e^{\ii\Delta t(p\dot q-H)/\hbar}$
+        gives the prefactor times $e^{\ii\Delta t L/\hbar}$.
+  \item $\phi=(ps-Et)/\hbar=ks-\omega t$, with $k=p/\hbar=2\pi/\lambda$ and
+        $\omega=E/\hbar=2\pi\nu$.
+  \item
+        $P=P_{\max}\cos^2\beta\,(\sin\alpha/\alpha)^2$,
+        $\alpha=\pi a\sin\theta/\lambda$, $\beta=\pi d\sin\theta/\lambda$;
+        first zeros at $\sin\theta_0=\lambda/a$. Since
+        $x_{1/2}=D\lambda/a$ goes from $10d$ to $d/2$, the initially
+        overlapping envelopes separate into two narrow bunches.
+  \item At $\delta S=0$ the linear term vanishes and the action is locally
+        quadratic, $S\simeq S_{\rm cl}+\frac12\sum_{ij}H_{ij}\delta q_i\delta q_j$.
+        Such paths have nearly equal phases and add; far from the stationary
+        point the linear variation makes phases wind rapidly and cancel.
+  \item
+        $mvs/h\simeq0.145\times40\times1/(6.626\times10^{-34})
+        \simeq8.8\times10^{33}\gg1$: extremely classical. For the double slit
+        the relevant scale is the slit width $a$; classical-like when
+        $\lambda\ll a$.
+  \item Fermat: optical path $\int n\,\dd s$ at fixed frequency; Jacobi:
+        $\int\sqrt{E-U}\,\dd s$ at fixed energy (gives shape); Hamilton:
+        $S=\int L\,\dd t$ (full trajectory). All are stationary-phase
+        conditions for $\phi=S/\hbar$, with Jacobi the fixed-energy reduction
+        and Fermat the optical analogue.
+\end{enumerate}
+}

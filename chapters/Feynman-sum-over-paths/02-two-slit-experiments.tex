@@ -1,0 +1,66 @@
+\section{Two-Slit Experiments and Quantum Mechanics}
+\label{sec:two-slit-experiments}
+
+Classical physics predicts two different outcomes for a double slit. Light is
+an electromagnetic wave, so it should show the pattern of
+Example~\ref{ex:classical-two-slit}. Atoms are classical particles, so they
+should pile up in two bunches behind the slits. Experiment agrees with neither
+picture completely.
+
+\paragraph{Light.}
+At high intensity, the screen shows the usual $\cos^2$ fringes. Lower the
+brightness until photons arrive one at a time: each photon is detected at a
+single localized spot, and the first spots look random. After many photons,
+the interference pattern \eqref{eq:classical-fringes} emerges
+(\cite[Section 5.2]{helliwell2021}). Close one slit and the pattern disappears.
+A single photon behaves as if it knows whether both slits are open.
+
+\paragraph{Helium atoms.}
+Kurtsiefer, Pfau and Mlynek \cite{kurtsiefer1997} sent helium atoms
+($m=6.68\times10^{-27}~\text{kg}$, speed $2.1$--$2.2~\text{km/s}$) through
+slits of width $a=1~\mu\text{m}$ and separation $d=8~\mu\text{m}$, with a
+screen at $D=1.95~\text{m}$. Each atom arrives as a localized lump, but the
+accumulated distribution shows interference fringes. The beam is so dilute
+that at most one atom is in flight: \emph{each atom interferes with itself}.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/detector-counts}
+  \caption{Buildup of fringes from individual detections. Each dot is one
+  schematic particle detection on a screen, for $N=30$, $300$ and $3000$
+  events; the fringe pattern emerges as $N$ grows.}
+  \label{fig:detector-counts}
+\end{figure}
+
+\paragraph{De Broglie relations.}
+Particles are detected as localized lumps, but their distribution is governed
+by waves. For both photons and massive particles,
+\begin{equation}
+  p=\frac{h}{\lambda}=\hbar k,
+  \qquad
+  E=h\nu=\hbar\omega,
+  \qquad
+  \hbar=\frac{h}{2\pi},
+  \label{eq:debroglie}
+\end{equation}
+with $h=6.626\times10^{-34}~\text{J\,s}$. For a nonrelativistic particle
+$\lambda=h/(mv)$. For the helium atoms above ($v\simeq2.15~\text{km/s}$),
+\begin{equation}
+  \lambda=\frac{h}{mv}\simeq4.6\times10^{-11}~\text{m},
+  \qquad
+  \Delta x\simeq\frac{D\lambda}{d}\simeq11~\mu\text{m},
+  \label{eq:helium-wavelength}
+\end{equation}
+in agreement with the observed fringe spacing. Faster atoms
+($v\gtrsim30~\text{km/s}$) have $\lambda\lesssim3\times10^{-12}~\text{m}$ and
+arrive in two classical bunches; see \cref{sec:two-slits}.
+
+\begin{keyidea}[Wave--particle duality]
+  \label{key:wave-particle}
+  A particle is detected as one localized event, yet many events can form an
+  interference pattern. Each particle interferes with itself. The relevant
+  wavelength is $\lambda=h/p$.
+\end{keyidea}
+
+How can one particle interfere with itself? Feynman's answer: give every
+available path an amplitude, then sum.

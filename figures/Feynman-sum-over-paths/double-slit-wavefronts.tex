@@ -1,0 +1,84 @@
+\begin{tikzpicture}[>=Stealth, line cap=round, line join=round]
+  % incoming plane waves
+  \foreach \x/\op in {0.25/35,0.72/45,1.19/55,1.66/65,2.13/75} {
+    \draw[lnblue!\op, line width=0.65pt] (\x,0.7) -- (\x,4.45);
+  }
+  \draw[->, lnblue!80, line width=0.9pt] (0.35,4.85) -- (2.35,4.85)
+    node[midway, above, font=\footnotesize] {incident plane wave};
+
+  % barrier with two slits
+  \draw[lnink!85, line width=2.3pt] (2.8,0.45) -- (2.8,1.67);
+  \draw[lnink!85, line width=2.3pt] (2.8,1.93) -- (2.8,2.67);
+  \draw[lnink!85, line width=2.3pt] (2.8,2.93) -- (2.8,4.55);
+  \node[font=\scriptsize, color=lnmuted] at (2.8,0.20) {barrier};
+
+  % circular wavefronts from the two slits, clipped between barrier and screen
+  \begin{scope}
+    \clip (2.86,0.47) rectangle (7.12,4.53);
+    \foreach \r in {0.375,0.750,1.125,1.500,1.875,2.250,2.625,3.000,3.375,3.750,4.125,4.500} {
+      \draw[lnblue!82, line width=0.6pt] (2.8,2.80) ++(-82:\r) arc (-82:82:\r);
+      \draw[lnteal!88, line width=0.6pt] (2.8,1.80) ++(-82:\r) arc (-82:82:\r);
+    }
+  \end{scope}
+
+  % screen
+  \draw[lnink!85, line width=1.8pt] (7.15,0.45) -- (7.15,4.55);
+  \node[font=\scriptsize, color=lnmuted] at (7.15,0.20) {screen};
+
+  % screen intensity profile
+  \fill[lnblue!72, opacity=0.88] (7.23,0.480) rectangle (7.777,0.540);
+  \fill[lnblue!72, opacity=0.88] (7.23,0.565) rectangle (7.778,0.625);
+  \fill[lnblue!72, opacity=0.88] (7.23,0.650) rectangle (7.761,0.710);
+  \fill[lnblue!72, opacity=0.88] (7.23,0.735) rectangle (7.726,0.795);
+  \fill[lnblue!72, opacity=0.88] (7.23,0.820) rectangle (7.673,0.880);
+  \fill[lnblue!72, opacity=0.88] (7.23,0.905) rectangle (7.606,0.965);
+  \fill[lnblue!72, opacity=0.88] (7.23,0.990) rectangle (7.530,1.050);
+  \fill[lnblue!72, opacity=0.88] (7.23,1.075) rectangle (7.451,1.135);
+  \fill[lnblue!72, opacity=0.88] (7.23,1.160) rectangle (7.376,1.220);
+  \fill[lnblue!72, opacity=0.88] (7.23,1.245) rectangle (7.310,1.305);
+  \fill[lnblue!72, opacity=0.88] (7.23,1.330) rectangle (7.262,1.390);
+  \fill[lnblue!72, opacity=0.88] (7.23,1.585) rectangle (7.256,1.645);
+  \fill[lnblue!72, opacity=0.88] (7.23,1.670) rectangle (7.305,1.730);
+  \fill[lnblue!72, opacity=0.88] (7.23,1.755) rectangle (7.373,1.815);
+  \fill[lnblue!72, opacity=0.88] (7.23,1.840) rectangle (7.456,1.900);
+  \fill[lnblue!72, opacity=0.88] (7.23,1.925) rectangle (7.544,1.985);
+  \fill[lnblue!72, opacity=0.88] (7.23,2.010) rectangle (7.628,2.070);
+  \fill[lnblue!72, opacity=0.88] (7.23,2.095) rectangle (7.700,2.155);
+  \fill[lnblue!72, opacity=0.88] (7.23,2.180) rectangle (7.752,2.240);
+  \fill[lnblue!72, opacity=0.88] (7.23,2.265) rectangle (7.778,2.325);
+  \fill[lnblue!72, opacity=0.88] (7.23,2.350) rectangle (7.775,2.410);
+  \fill[lnblue!72, opacity=0.88] (7.23,2.435) rectangle (7.744,2.495);
+  \fill[lnblue!72, opacity=0.88] (7.23,2.520) rectangle (7.688,2.580);
+  \fill[lnblue!72, opacity=0.88] (7.23,2.605) rectangle (7.614,2.665);
+  \fill[lnblue!72, opacity=0.88] (7.23,2.690) rectangle (7.528,2.750);
+  \fill[lnblue!72, opacity=0.88] (7.23,2.775) rectangle (7.441,2.835);
+  \fill[lnblue!72, opacity=0.88] (7.23,2.860) rectangle (7.360,2.920);
+  \fill[lnblue!72, opacity=0.88] (7.23,2.945) rectangle (7.295,3.005);
+  \fill[lnblue!72, opacity=0.88] (7.23,3.030) rectangle (7.250,3.090);
+  \fill[lnblue!72, opacity=0.88] (7.23,3.285) rectangle (7.269,3.345);
+  \fill[lnblue!72, opacity=0.88] (7.23,3.370) rectangle (7.321,3.430);
+  \fill[lnblue!72, opacity=0.88] (7.23,3.455) rectangle (7.389,3.515);
+  \fill[lnblue!72, opacity=0.88] (7.23,3.540) rectangle (7.465,3.600);
+  \fill[lnblue!72, opacity=0.88] (7.23,3.625) rectangle (7.544,3.685);
+  \fill[lnblue!72, opacity=0.88] (7.23,3.710) rectangle (7.619,3.770);
+  \fill[lnblue!72, opacity=0.88] (7.23,3.795) rectangle (7.683,3.855);
+  \fill[lnblue!72, opacity=0.88] (7.23,3.880) rectangle (7.733,3.940);
+  \fill[lnblue!72, opacity=0.88] (7.23,3.965) rectangle (7.766,4.025);
+  \fill[lnblue!72, opacity=0.88] (7.23,4.050) rectangle (7.780,4.110);
+  \fill[lnblue!72, opacity=0.88] (7.23,4.135) rectangle (7.775,4.195);
+  \fill[lnblue!72, opacity=0.88] (7.23,4.220) rectangle (7.752,4.280);
+  \fill[lnblue!72, opacity=0.88] (7.23,4.305) rectangle (7.715,4.365);
+  \fill[lnblue!72, opacity=0.88] (7.23,4.390) rectangle (7.667,4.450);
+  \fill[lnblue!72, opacity=0.88] (7.23,4.475) rectangle (7.610,4.535);
+  \node[font=\scriptsize, color=lnmuted, rotate=90] at (7.95,2.50) {intensity};
+
+  % slit labels
+  \node[font=\footnotesize, color=lnblue, anchor=east] at (2.70,2.80) {$1$};
+  \node[font=\footnotesize, color=lnteal, anchor=east] at (2.70,1.80) {$2$};
+
+  % legend below the figure
+  \draw[lnblue!82, line width=0.8pt] (1.30,-0.20) -- (1.72,-0.20);
+  \node[font=\scriptsize, color=lnmuted, anchor=west] at (1.78,-0.20) {from slit 1};
+  \draw[lnteal!88, line width=0.8pt] (4.10,-0.20) -- (4.52,-0.20);
+  \node[font=\scriptsize, color=lnmuted, anchor=west] at (4.58,-0.20) {from slit 2};
+\end{tikzpicture}

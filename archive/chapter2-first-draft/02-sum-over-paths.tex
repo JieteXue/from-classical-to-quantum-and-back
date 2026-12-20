@@ -1,0 +1,73 @@
+\section{The Sum over Paths, Made Concrete}
+\label{sec:sum-over-paths}
+
+The path integral becomes a well-defined limit once time is discretised.
+Divide the interval $[t_a,t_b]$ into $N$ equal steps of length
+$\varepsilon = (t_b-t_a)/N$ and let $t_k = t_a + k\varepsilon$,
+$q_k = q(t_k)$, with $q_0 = q_a$ and $q_N = q_b$. On each short interval the
+action is approximated by
+\begin{equation}
+  S_N = \sum_{k=1}^{N}
+        \left[\frac{m\,(q_k-q_{k-1})^2}{2\varepsilon}
+          - V(q_k)\,\varepsilon\right],
+  \label{eq:lattice-action}
+\end{equation}
+which uses a finite-difference approximation for the kinetic term and the
+endpoint value of the potential. The amplitude to go from $q_{k-1}$ to $q_k$ in time $\varepsilon$
+is a free-particle factor times the potential phase,
+\begin{equation}
+  \begin{aligned}
+    K_\varepsilon(q_k,t_k;q_{k-1},t_{k-1})
+      ={}& \left(\frac{m}{2\pi \ii\hbar\varepsilon}\right)^{1/2}\\
+      &\times \exp\!\left[\frac{\ii}{\hbar}
+        \left(\frac{m(q_k-q_{k-1})^2}{2\varepsilon}
+          - V(q_k)\varepsilon\right)\right].
+  \end{aligned}
+  \label{eq:short-step}
+\end{equation}
+Multiplying the $N$ short-time amplitudes and integrating over the
+intermediate positions gives
+
+\begin{equation}
+  K(q_b,t_b;q_a,t_a)
+   = \lim_{N\to\infty}
+     \left(\frac{m}{2\pi \ii\hbar\varepsilon}\right)^{N/2}
+     \int \prod_{k=1}^{N-1}\dd q_k\;
+     \exp\!\left(\frac{\ii}{\hbar} S_N\right).
+  \label{eq:lattice-propagator}
+\end{equation}
+
+This limit is the definition of the right-hand side of
+\cref{eq:feynman-rule}; the shorthand is
+\begin{equation}
+  K(q_b,t_b;q_a,t_a)
+    = \int \mathcal{D}q\; \ee^{\ii S[q]/\hbar},
+  \qquad
+  \mathcal{D}q \equiv
+  \lim_{N\to\infty}
+  \left(\frac{m}{2\pi \ii\hbar\varepsilon}\right)^{N/2}
+  \prod_{k=1}^{N-1}\dd q_k .
+  \label{eq:path-integral-measure}
+\end{equation}
+The normalisation factor is chosen so that the short-time kernel is correctly
+normalised; it is part of the measure, not of the action.
+
+The sum is over paths, but it is organised by the action. Near the classical
+path the action varies slowly, so nearby paths add with nearly the same phase.
+Far from it the action changes by many multiples of $\hbar$ between
+neighbouring paths, and the contributions cancel. This is the mechanism that
+will recover classical mechanics in \cref{sec:classical-limit-of-paths}; it is
+also why the path integral is a good starting point for semiclassical
+approximations.
+
+\needspace{13\baselineskip}
+\begin{remark}[What kind of object is $\mathcal{D}q$?]
+  \label{rem:measure}
+  The symbol $\mathcal{D}q$ is not a measure in the sense of Lebesgue
+  integration: there is no translation-invariant measure on an
+  infinite-dimensional space of paths. The lattice expression
+  \eqref{eq:lattice-propagator} is the definition, and the continuum notation
+  is a shorthand for that limit. Different short-distance prescriptions can
+  differ by finite terms, which is the path-integral version of operator
+  ordering; we return to this point in \cref{sec:schrodinger-from-paths}.
+\end{remark}

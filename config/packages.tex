@@ -1,0 +1,55 @@
+% ---------------------------------------------------------------------------
+% Common packages for this project.
+%
+% styles/lecturenote.cls already loads the core set required by the design:
+%   amsmath, amssymb, amsthm, mathtools, enumitem, xcolor, tcolorbox,
+%   caption, geometry, fancyhdr, titlesec, tocloft, microtype, babel,
+%   csquotes, hyperref, cleveref, marginnote, etoolbox.
+% Add only what the project needs below.
+% ---------------------------------------------------------------------------
+
+% --- Chinese terms (glossary) ----------------------------------------------
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\setCJKsansfont{PingFang SC}
+\setCJKmonofont{PingFang SC}
+
+% --- Mathematics -----------------------------------------------------------
+\usepackage{bm}          % bold math: \bm{v}, \bm{\sigma}
+\usepackage{siunitx}     % units and numbers: \SI{9.8}{m/s^2}, \num{1e3}
+\sisetup{detect-all=true, per-mode=symbol, range-phrase=--}
+
+% --- Figures ---------------------------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,
+  decorations.markings,shapes.geometric}
+
+% --- Tables ----------------------------------------------------------------
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{needspace}
+
+% --- Bibliography ----------------------------------------------------------
+\usepackage[backend=biber, style=numeric-comp, sorting=none,
+  giveninits=true, maxbibnames=6]{biblatex}
+\addbibresource{references/references.bib}
+\defbibheading{bibliography}[\bibname]{%
+  \chapter*{#1}%
+  \thispagestyle{plain}%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{}}
+
+% ---------------------------------------------------------------------------
+% Optional extras. Uncomment only when needed.
+% ---------------------------------------------------------------------------
+% \usepackage{float}        % [H] placement
+% \usepackage{subcaption}   % subfigures
+% \usepackage{multirow}     % table cells spanning rows
+% \usepackage{makecell}     % line breaks in table cells
+% \usepackage{cancel}       % \cancel{x}
+% \usepackage{pgfplots}     % function plots
+% \usepackage{todonotes}    % \todo{...} for collaborative drafts

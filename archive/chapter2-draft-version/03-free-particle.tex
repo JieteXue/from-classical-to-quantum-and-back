@@ -1,0 +1,47 @@
+\section{The Free Particle}
+\label{sec:free-particle}
+
+For a free particle the path integral can be evaluated exactly. The action is
+\begin{equation}
+  S[x]=\int_{t_a}^{t_b}\frac{m}{2}\dot x^2\,\dd t .
+  \label{eq:free-action}
+\end{equation}
+The classical path with the prescribed endpoints is the straight line
+\begin{equation}
+  x_{\mathrm{cl}}(t)
+   =x_a+\frac{x_b-x_a}{t_b-t_a}\,(t-t_a),
+  \label{eq:classical-path}
+\end{equation}
+and the classical action is
+\begin{equation}
+  S_{\mathrm{cl}}
+   =\frac{m}{2}\,\frac{(x_b-x_a)^2}{t_b-t_a}.
+  \label{eq:classical-action-free}
+\end{equation}
+
+On the time lattice of \eqref{eq:lattice-amplitude} the free action is a
+quadratic form in the intermediate positions,
+\begin{equation}
+  S_N=\sum_{i=1}^{N}\frac{m}{2}
+      \frac{(x_i-x_{i-1})^2}{\Delta t}.
+  \label{eq:free-lattice-action}
+\end{equation}
+The integrals in \eqref{eq:lattice-amplitude} are Gaussian. Performing them
+one after another gives
+\begin{equation}
+  K_0(x_b,t_b;x_a,t_a)
+   =\left(\frac{m}{2\pi\ii\hbar\,(t_b-t_a)}\right)^{1/2}
+    \exp\!\left[\frac{\ii m\,(x_b-x_a)^2}
+      {2\hbar\,(t_b-t_a)}\right].
+  \label{eq:free-propagator}
+\end{equation}
+The exponent is exactly $\ii S_{\mathrm{cl}}/\hbar$, as the path-sum rule
+requires. The prefactor is fixed by the measure and ensures that
+$|K_0|^2$ is independent of $x_b-x_a$: a free particle released from a
+definite position is equally likely to be found anywhere.
+
+For a quadratic action the Gaussian integral is exact, so
+\eqref{eq:free-propagator} is not a semiclassical approximation. For a
+general potential the same calculation gives the leading correction to the
+classical phase, with the Gaussian fluctuations around the classical path
+providing the prefactor.

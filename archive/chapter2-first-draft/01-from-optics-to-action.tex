@@ -1,0 +1,98 @@
+\section{From Optical Phase to the Action}
+\label{sec:optical-phase}
+
+A photon travelling through an optical system does not choose a single route.
+The amplitude to arrive at a point is built from every route the light can
+take, and along a route of optical length $L$ the phase is
+\begin{equation}
+  \phi_{\text{light}} = \frac{2\pi}{\lambda}\,L = kL .
+  \label{eq:optical-phase}
+\end{equation}
+The probability of detecting the photon is the squared modulus of the sum of
+$\ee^{\ii\phi}$ over the routes, and interference is the visible consequence.
+
+We now ask the same question for a particle. A free particle with momentum
+$p$ and energy $E$ is described by a de Broglie wave
+$\psi \propto \ee^{\ii(pq-Et)/\hbar}$. Along a path $q(t)$ the phase therefore
+accumulates as
+\begin{equation}
+  \phi = \frac{1}{\hbar}\int_{t_a}^{t_b}\bigl(p\,\dot q - E\bigr)\dd t
+      = \frac{S[q]}{\hbar},
+  \label{eq:action-phase}
+\end{equation}
+where
+\begin{equation}
+  S[q] = \int_{t_a}^{t_b} L(q,\dot q,t)\,\dd t
+       = \int_{t_a}^{t_b}\bigl(p\,\dot q - H\bigr)\dd t
+  \label{eq:action}
+\end{equation}
+is the classical action evaluated on that path. The optical and mechanical
+cases are not analogous by accident: for a light ray the action
+$\int \bm p\cdot\dd\bm q$ is proportional to the optical path, so
+\cref{eq:optical-phase} is the special case $\phi = S/\hbar$.
+
+Three requirements single out $S/\hbar$ as the phase of a matter wave. It must
+depend on the path, it must be dimensionless, and it must be a Lorentz scalar.
+The action is the simplest quantity built from the trajectory and the
+constants of the theory that meets all three. For a relativistic particle, for
+example, $S = -mc^2\int\dd\tau$ is proportional to the proper time along the
+worldline. This is not a proof of the rule, but it leaves very little freedom;
+the real test is that the resulting theory reproduces the Schr\"odinger
+equation, which we carry out in \cref{sec:schrodinger-from-paths}.
+\sidenote{The phase must be a scalar because a phase is what all observers
+agree on; a vector phase would depend on the frame in which it was measured.}
+
+The object that carries this information is the amplitude for a particle to
+propagate between two events.
+
+\begin{definition}[Propagator]
+  \label{def:propagator}
+  The probability amplitude for a particle to be found at position $q_b$ at
+  time $t_b$, given that it was at $q_a$ at time $t_a$, is the propagator
+  \begin{equation}
+    K(q_b,t_b;q_a,t_a)
+      = \matrixel{q_b,t_b}{U(t_b,t_a)}{q_a,t_a},
+    \label{eq:propagator-def}
+  \end{equation}
+  where $U(t_b,t_a)$ is the time-evolution operator. It evolves
+  wavefunctions according to
+  \begin{equation}
+    \psi(q_b,t_b) = \int \dd q_a\, K(q_b,t_b;q_a,t_a)\,\psi(q_a,t_a),
+    \label{eq:propagator-evolution}
+  \end{equation}
+  and $|K(q_b,t_b;q_a,t_a)|^2$ is the probability density at $q_b$ when the
+  particle starts at $q_a$.
+\end{definition}
+
+Feynman's postulate is that this amplitude is obtained by summing a phase
+factor over \emph{all} paths, not only over the classical one.
+
+\begin{keyidea}[Feynman's rule]
+  \label{key:feynman-rule}
+  Every path $q(t)$ from $(q_a,t_a)$ to $(q_b,t_b)$ contributes the same unit
+  amplitude and a phase $S[q]/\hbar$. The propagator is their coherent sum,
+  \begin{equation}
+    K(q_b,t_b;q_a,t_a)
+      = \int_{q(t_a)=q_a}^{q(t_b)=q_b} \mathcal{D}q\;
+        \ee^{\ii S[q]/\hbar}.
+    \label{eq:feynman-rule}
+  \end{equation}
+\end{keyidea}
+
+Read literally, \cref{eq:feynman-rule} is an integral over an
+infinite-dimensional space of functions, and the symbol $\mathcal{D}q$ has to
+be defined. We do that in \cref{sec:sum-over-paths} by cutting time into small
+steps. The interpretation, however, is already visible in
+\cref{fig:sum-over-paths}: the classical path is not privileged in the sum, it
+is merely the path around which the phases of neighbouring paths agree.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/paths}
+  \caption{Every path from $(q_a,t_a)$ to $(q_b,t_b)$ contributes with the same
+  weight and a phase $S[q]/\hbar$. The classical path (copper) is the one
+  around which nearby paths have nearly equal phase; in the limit
+  $\hbar\to0$ the other paths cancel among themselves and only this one
+  survives.}
+  \label{fig:sum-over-paths}
+\end{figure}

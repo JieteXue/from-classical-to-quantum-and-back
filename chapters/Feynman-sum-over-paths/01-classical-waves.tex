@@ -1,0 +1,128 @@
+\section{Classical Waves}
+\label{sec:classical-waves}
+
+Take a taut string with mass density $\mu$, tension $T$, and small transverse
+displacement $y(x,t)$. On a short piece $[x_0,x_0+\Delta x]$, the slopes at the
+two ends are
+\begin{equation}
+  \tan\theta_L=\left.\pdv{y}{x}\right|_{x_0},
+  \qquad
+  \tan\theta_R=\left.\pdv{y}{x}\right|_{x_0+\Delta x}.
+  \label{eq:string-slopes}
+\end{equation}
+For small displacements $\tan\theta\simeq\theta$, so the net vertical force is
+\begin{equation}
+  F_y^{\text{net}}
+   =T\left[
+      \left.\pdv{y}{x}\right|_{x_0+\Delta x}
+      -\left.\pdv{y}{x}\right|_{x_0}\right]
+   \simeq T\,\frac{\partial^2y}{\partial x^2}\,\Delta x .
+  \label{eq:string-net-force}
+\end{equation}
+Newton's second law, $\mu\,\Delta x\,\partial^2y/\partial t^2=F_y^{\text{net}}$,
+gives the wave equation
+\begin{equation}
+  \frac{\partial^2y}{\partial x^2}
+   -\frac{1}{v^2}\frac{\partial^2y}{\partial t^2}=0,
+  \qquad
+  v=\sqrt{\frac{T}{\mu}} .
+  \label{eq:string-wave-equation}
+\end{equation}
+It is one field equation in place of infinitely many coupled $F=ma$
+equations; $y(x,0)$ and $\partial_t y(x,0)$ determine $y(x,t)$.
+
+The equation is linear, so solutions superpose. Its general solution is
+\begin{equation}
+  y(x,t)=f(x+vt)+g(x-vt):
+  \label{eq:dalembert}
+\end{equation}
+$f$ and $g$ travel left and right without distortion
+(\cref{fig:string-pulses}). A sinusoidal wave has the form
+\begin{equation}
+  y=A_0\cos(kx-\omega t+\phi),
+  \qquad
+  k=\frac{2\pi}{\lambda},
+  \quad
+  \omega=2\pi\nu,
+  \quad
+  v=\frac{\omega}{k}=\lambda\nu .
+  \label{eq:travelling-wave}
+\end{equation}
+The same equation describes sound ($v=\sqrt{B/\rho}$) and light ($v=c$).
+Since it is linear, we may use the complex wave
+\begin{equation}
+  y=A_0\,\ee^{\ii(kx-\omega t-\phi)}
+  \label{eq:complex-wave}
+\end{equation}
+and take the real part at the end. The intensity is
+\begin{equation}
+  I=K\,y\,y^*=K\,|A_0|^2 .
+  \label{eq:wave-intensity}
+\end{equation}
+Amplitudes add first; intensity is formed only after squaring. That is the
+origin of interference.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/string-pulses}
+  \caption{A pulse on a taut string at $t=0$ (top) and at $t>0$ (bottom):
+  $y=f(x+vt)+g(x-vt)$.}
+  \label{fig:string-pulses}
+\end{figure}
+
+\begin{example}[Classical two-slit interference]
+  \label{ex:classical-two-slit}
+  A plane wave passes two narrow slits a distance $d$ apart. Far away, the two
+  paths of lengths $s_1,s_2$ are nearly parallel and have equal amplitude
+  $A_0$ (\cref{fig:two-slits}). Superposition gives
+  \begin{equation}
+    \psi_T
+     =A_0\,\ee^{-\ii(\omega t+\phi)}
+       \left(\ee^{\ii ks_1}+\ee^{\ii ks_2}\right),
+    \label{eq:classical-two-slit-wave}
+  \end{equation}
+  so the intensity $I=K|\psi_T|^2$ is
+  \begin{equation}
+    \begin{aligned}
+      I&=K|A_0|^2
+         \left(\ee^{-\ii ks_1}+\ee^{-\ii ks_2}\right)
+         \left(\ee^{\ii ks_1}+\ee^{\ii ks_2}\right)\\
+       &=4K|A_0|^2\cos^2\!\left(\frac{k(s_2-s_1)}{2}\right).
+    \end{aligned}
+    \label{eq:classical-two-slit-intensity}
+  \end{equation}
+  With $s_2-s_1=d\sin\theta$,
+  \begin{equation}
+    I(\theta)=I(0)\cos^2\!\left(\frac{\pi d\sin\theta}{\lambda}\right).
+    \label{eq:classical-fringes}
+  \end{equation}
+  Maxima occur at $d\sin\theta=n\lambda$ ($n=0,\pm1,\dots$), minima halfway
+  between. The pattern requires $\lambda\lesssim d$.
+\end{example}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/two-slits}
+  \caption{Two paths from $S$ through the slits to $P$ on the screen, with
+  phases $ks_1$ and $ks_2$. The blue bars at right show the intensity on the
+  screen.}
+  \label{fig:two-slits}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/Feynman-sum-over-paths/double-slit-wavefronts}
+  \caption{Wave picture of two-slit interference. Blue and teal circular
+  wavefronts from slits $1$ and $2$ overlap behind the barrier; where they
+  arrive in step they reinforce, where they alternate they cancel. The bars
+  at right show the resulting intensity on the screen.}
+  \label{fig:double-slit-wavefronts}
+\end{figure}
+
+\begin{keyidea}[Interference is an amplitude effect]
+  \label{key:classical-interference}
+  Waves add as amplitudes; intensity is the squared modulus. The pattern
+  depends only on the phase difference $k(s_2-s_1)$.
+\end{keyidea}
+
+The same addition rule will now reappear for probability amplitudes.

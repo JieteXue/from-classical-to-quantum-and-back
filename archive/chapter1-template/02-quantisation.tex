@@ -1,0 +1,80 @@
+\section{Quantisation as a Deformation}
+\label{sec:quantisation-deformation}
+
+Dirac's rule replaces the Poisson bracket by a commutator,
+\begin{equation}
+  \poisson{f}{g} \;\longmapsto\; \frac{1}{\ii\hbar}\comm{\hat f}{\hat g},
+  \label{eq:dirac-rule}
+\end{equation}
+and asks for an assignment $f \mapsto \hat f$ that preserves it. The rule is
+exact for polynomials of degree at most two, but it cannot be exact for all
+observables: already $q^2p^2$ requires an ordering choice.
+
+\begin{theorem}[Dirac's correspondence]
+  \label{thm:dirac}
+  Suppose that the map $f \mapsto \hat f$ is linear, sends the constant
+  function $1$ to the identity, and satisfies \cref{eq:dirac-rule} for all
+  classical observables. Then the commutator bracket on the quantum side is a
+  Lie bracket, and the map is a Lie-algebra homomorphism up to the central
+  element $\ii\hbar$.
+\end{theorem}
+
+\begin{proof}
+  Antisymmetry and the Jacobi identity are inherited from the commutator.
+  Linearity gives additivity, while the product rule for the Poisson bracket
+  gives the derivation property. The constant $\ii\hbar$ is central because it
+  commutes with every operator.
+\end{proof}
+
+\begin{table}[t]
+  \centering
+  \caption{The dictionary between the classical and quantum descriptions.}
+  \label{tab:dictionary}
+  \begin{tabularx}{0.92\linewidth}{@{}l X@{}}
+    \toprule
+    \textbf{Classical} & \textbf{Quantum} \\
+    \midrule
+    Phase-space point $(q,p)$ & State $\ket{\psi}$ in a Hilbert space \\
+    Observable $f(q,p)$ & Self-adjoint operator $\hat f$ \\
+    Poisson bracket $\poisson{f}{g}$ & $\comm{\hat f}{\hat g}/(\ii\hbar)$ \\
+    Hamiltonian flow & Unitary evolution $\ee^{-\ii\hat H t/\hbar}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{remark}[Ordering is physical]
+  \label[remark]{rem:ordering}
+  Different ordering prescriptions differ by terms of order $\hbar^2$ in the
+  classical limit. They therefore agree to leading order but can change
+  quantum corrections, which is why the choice must be stated.
+\end{remark}
+
+\begin{caution}[Do not quantise trajectories]
+  Replacing $q(t)$ and $p(t)$ by operator-valued functions is not by itself a
+  consistent recipe. Quantisation is a statement about the algebra of
+  observables and about the Hilbert space on which it acts.
+\end{caution}
+
+\subsection{The Classical Limit Revisited}
+\label{sec:classical-limit-revisited}
+
+Taking expectation values of \cref{eq:dirac-rule} in a state concentrated
+near a phase-space point $(q,p)$ gives Ehrenfest's theorem,
+\begin{equation}
+  \dvt{\expect{\hat q}{t}} = \frac{\expect{\hat p}{t}}{m},
+  \qquad
+  \dvt{\expect{\hat p}{t}} = -m\omega^2 \expect{\hat q}{t}
+  + O(\hbar^2).
+  \label{eq:ehrenfest}
+\end{equation}
+The $O(\hbar^2)$ term measures the spread of the state. This is the precise
+sense in which the classical equations are recovered: not by setting
+$\hbar = 0$ in the algebra, but by evaluating it on states whose spread is
+negligible compared with the classical scales of the problem.
+
+\begin{history}
+  Dirac introduced the commutator correspondence in 1925, before the
+  Schr\"odinger equation was written down. The algebraic route and the wave
+  route were shown to be equivalent soon afterwards; see
+  \cite{dirac1925,feynman1948} for the original discussions.
+\end{history}
