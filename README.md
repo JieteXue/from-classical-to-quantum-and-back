@@ -30,7 +30,7 @@ One chapter lives in one folder under `chapters/`:
   7. The Jacobi Action
   8. Summary
   9. Review Questions
-  10. Glossary / 术语表
+  10. Glossary
 
 ## Repository layout
 
@@ -47,8 +47,7 @@ archive/                  earlier drafts, kept for reference
 
 ## Building
 
-Requirements: XeLaTeX, `latexmk`, `biber`, and the macOS CJK fonts used by the
-glossary (`Songti SC`, `PingFang SC`).
+Requirements: XeLaTeX, `latexmk`, and `biber`.
 
 ```bash
 latexmk -xelatex -interaction=nonstopmode -outdir=build main.tex
